@@ -1,0 +1,28 @@
+-- Seed 002: Emission factors
+-- Status: Pending source verification
+--
+-- Planned reference values:
+--
+-- ELECTRICITY:
+-- 0.469 kg CO2e / kWh
+--
+-- NATURAL_GAS:
+-- 1.9356417234 kg CO2e / Sm3
+--
+-- WATER:
+-- 0.149 kg CO2e / m3
+--
+-- Electricity: Türkiye distribution reference.
+-- Natural gas: Calculated reference estimate.
+-- Water: International proxy factor.
+--
+-- Before insertion and activation, verify:
+--
+-- 1. Original source documents.
+-- 2. Exact source URLs.
+-- 3. Reference years.
+-- 4. Conversion methodology.
+-- 5. Geographical limitations.
+-- 6. Factor version.
+--
+-- No unverified factors are activated by this file.
