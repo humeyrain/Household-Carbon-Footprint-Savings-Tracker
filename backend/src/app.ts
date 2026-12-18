@@ -1,0 +1,110 @@
+import express from "express";
+
+import helmet from "helmet";
+
+import type { RequestHandler } from "express";
+
+import {
+  checkDatabaseConnection,
+} from "./db/pool";
+
+import {
+  createSessionMiddleware,
+} from "./config/session";
+
+import {
+  requestSecurity,
+} from "./middleware/requestSecurity";
+
+import {
+  errorHandler,
+} from "./middleware/errorHandler";
+
+import authRoutes from "./modules/auth/auth.routes";
+
+import householdRoutes
+  from "./modules/household/household.routes";
+
+const app = express();
+
+app.disable("x-powered-by");
+
+app.use(helmet());
+
+app.use(express.json({
+  limit: "32kb",
+}));
+
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      status: "OK",
+    },
+  });
+});
+
+app.get(
+  "/api/health/ready",
+  async (_req, res) => {
+    const connected =
+      await checkDatabaseConnection();
+
+    if (!connected) {
+      return res.status(503).json({
+        success: false,
+        error: {
+          code: "DATABASE_UNAVAILABLE",
+          message:
+            "Veritabanı bağlantısı sağlanamadı.",
+        },
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        status: "READY",
+      },
+    });
+  }
+);
+
+let sessionMiddleware:
+  RequestHandler | undefined;
+
+app.use(
+  ["/api/auth", "/api/household"],
+  requestSecurity,
+  (req, res, next) => {
+    try {
+      sessionMiddleware ??=
+        createSessionMiddleware();
+
+      sessionMiddleware(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+app.use("/api/auth", authRoutes);
+
+app.use(
+  "/api/household",
+  householdRoutes
+);
+
+app.use((_req, res) => {
+  res.status(404).json({
+    success: false,
+    error: {
+      code: "NOT_FOUND",
+      message: "İstenen adres bulunamadı.",
+    },
+  });
+});
+
+app.use(errorHandler);
+
+export default app;
