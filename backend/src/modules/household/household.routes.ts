@@ -1,15 +1,13 @@
 import { Router } from "express";
 
 import {
-  requireAuth
+  requireAuth,
 } from "../../middleware/requireAuth";
 
 import {
   getHouseholdProfile,
-  updateHouseholdProfile
+  updateHouseholdProfile,
 } from "./household.service";
-
-import monthlyRoutes from "./monthly.routes";
 
 const router = Router();
 
@@ -20,37 +18,43 @@ router.use((_req, res, next) => {
   next();
 });
 
-router.use("/months", monthlyRoutes);
+router.get(
+  "/",
+  async (req, res, next) => {
+    try {
+      const profile =
+        await getHouseholdProfile(
+          req.session.userId!
+        );
 
-router.get("/", async (req, res, next) => {
-  try {
-    const profile = await getHouseholdProfile(
-      req.session.userId!
-    );
-
-    res.status(200).json({
-      success: true,
-      data: profile
-    });
-  } catch (error) {
-    next(error);
+      res.status(200).json({
+        success: true,
+        data: profile,
+      });
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
-router.put("/", async (req, res, next) => {
-  try {
-    const profile = await updateHouseholdProfile(
-      req.session.userId!,
-      req.body
-    );
+router.put(
+  "/",
+  async (req, res, next) => {
+    try {
+      const profile =
+        await updateHouseholdProfile(
+          req.session.userId!,
+          req.body
+        );
 
-    res.status(200).json({
-      success: true,
-      data: profile
-    });
-  } catch (error) {
-    next(error);
+      res.status(200).json({
+        success: true,
+        data: profile,
+      });
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
 export default router;
