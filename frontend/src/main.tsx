@@ -1,10 +1,22 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+﻿import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
-createRoot(document.getElementById('root')!).render(
+import { AuthProvider } from "./auth/AuthProvider";
+import { AppRoutes } from "./routes/AppRoutes";
+
+import { OnboardingTour } from "./components/OnboardingTour";
+
+import "./index.css";
+import "./theme.css";
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+        <OnboardingTour />
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>
+);

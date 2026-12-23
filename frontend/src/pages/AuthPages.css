@@ -1,0 +1,142 @@
+﻿.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #f8f2ea, #f1e6d7);
+  color: #2d1c3f;
+  font-family: Arial, sans-serif;
+  text-align: left;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 32px;
+  border: 1px solid #eee1cf;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(73, 46, 101, 0.10);
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #39244f;
+}
+
+.auth-card h2 {
+  margin: 28px 0 20px;
+  font-size: 23px;
+  color: #2d1c3f;
+}
+
+.auth-card p {
+  line-height: 1.5;
+}
+
+.auth-card fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.auth-card label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dac7ae;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2d1c3f;
+  font: inherit;
+}
+
+.auth-card input:focus-visible,
+.auth-card button:focus-visible,
+.auth-card a:focus-visible {
+  outline: 3px solid #be54bb;
+  outline-offset: 2px;
+}
+
+.auth-card button[type="submit"] {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #702b6e;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-card button[type="submit"]:hover:not(:disabled) {
+  background: #39244f;
+}
+
+.auth-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-card .password-toggle {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #39244f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-card a {
+  color: #39244f;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.auth-card [role="alert"] {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #9f2424;
+}
+
+.auth-card .auth-success {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f6efe6;
+  color: #39244f;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 22px;
+  }
+}
+
+/* Giris ve kayit ekrani gorseli */
+.auth-page { background: linear-gradient(90deg, rgba(45,25,65,0) 45%, rgba(45,25,65,0.35)), url("../assets/giris-gorseli.webp") center / cover no-repeat; justify-content: flex-end; padding-right: 6vw; box-sizing: border-box; }
+@media (max-width: 800px) {
+  .auth-page { justify-content: center; padding-right: 16px; padding-left: 16px; padding-top: 220px; align-items: flex-start;
+    background: url("../assets/giris-gorseli.webp") top center / auto 220px no-repeat, #faf6f0; }
+}

@@ -25,6 +25,16 @@ import authRoutes from "./modules/auth/auth.routes";
 import householdRoutes
   from "./modules/household/household.routes";
 
+import consumptionRoutes from "./modules/consumption/consumption.routes";
+
+import reportRoutes from "./modules/reports/report.routes";
+import referenceRoutes from "./modules/reference/reference.routes";
+
+import weatherRoutes from "./modules/weather/weather.routes";
+
+import adviceRoutes from "./modules/advice/advice.routes";
+import goalsRoutes from "./modules/goals/goals.routes";
+
 const app = express();
 
 app.disable("x-powered-by");
@@ -74,7 +84,7 @@ let sessionMiddleware:
   RequestHandler | undefined;
 
 app.use(
-  ["/api/auth", "/api/household"],
+  ["/api/auth", "/api/household", "/api/consumption", "/api/reports", "/api/weather", "/api/advice", "/api/goals"],
   requestSecurity,
   (req, res, next) => {
     try {
@@ -94,6 +104,16 @@ app.use(
   "/api/household",
   householdRoutes
 );
+
+app.use("/api/consumption", consumptionRoutes);
+
+app.use("/api/reports", reportRoutes);
+app.use("/api/reference", referenceRoutes);
+
+app.use("/api/weather", weatherRoutes);
+
+app.use("/api/advice", adviceRoutes);
+app.use("/api/goals", goalsRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
