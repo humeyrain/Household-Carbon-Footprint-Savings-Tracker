@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd" version="3">
+    <org.eventb.core.extendsContext name="i1" org.eventb.core.target="C3" />
+    <org.eventb.core.carrierSet name="i2" org.eventb.core.identifier="EMAIL" />
+    <org.eventb.core.carrierSet name="i3" org.eventb.core.identifier="PASSWORD" />
+    <org.eventb.core.carrierSet name="i4" org.eventb.core.identifier="PASSWORD_HASH" />
+    <org.eventb.core.carrierSet name="i5" org.eventb.core.identifier="SESSION_ID" />
+    <org.eventb.core.constant name="i6" org.eventb.core.identifier="REG_PASSWORD" />
+    <org.eventb.core.constant name="i7" org.eventb.core.identifier="LOGIN_PASSWORD" />
+    <org.eventb.core.constant name="i8" org.eventb.core.identifier="PW_UTF16_LENGTH" />
+    <org.eventb.core.constant name="i9" org.eventb.core.identifier="PW_UTF8_BYTES" />
+    <org.eventb.core.constant name="i10" org.eventb.core.identifier="VERIFY_PASSWORD" />
+    <org.eventb.core.constant name="i11" org.eventb.core.identifier="SESSION_TTL" />
+    <org.eventb.core.constant name="ANIM_PW_1" org.eventb.core.identifier="ANIM_PW_1" />
+    <org.eventb.core.constant name="ANIM_PW_2" org.eventb.core.identifier="ANIM_PW_2" />
+    <org.eventb.core.constant name="ANIM_HASH_1" org.eventb.core.identifier="ANIM_HASH_1" />
+    <org.eventb.core.constant name="ANIM_HASH_2" org.eventb.core.identifier="ANIM_HASH_2" />
+    <org.eventb.core.axiom name="i12" org.eventb.core.label="axm25" org.eventb.core.predicate="PW_UTF16_LENGTH ∈ PASSWORD → ℕ" />
+    <org.eventb.core.axiom name="i13" org.eventb.core.label="axm26" org.eventb.core.predicate="PW_UTF8_BYTES ∈ PASSWORD → ℕ" />
+    <org.eventb.core.axiom name="i14" org.eventb.core.label="axm27" org.eventb.core.predicate="REG_PASSWORD = {pw · pw ∈ PASSWORD ∧ (∃a,b · pw ↦ a ∈ PW_UTF16_LENGTH ∧ pw ↦ b ∈ PW_UTF8_BYTES ∧ a ≥ 8 ∧ b ≤ 72) ∣ pw}" />
+    <org.eventb.core.axiom name="i15" org.eventb.core.label="axm28" org.eventb.core.predicate="LOGIN_PASSWORD = {pw · pw ∈ PASSWORD ∧ (∃a,b · pw ↦ a ∈ PW_UTF16_LENGTH ∧ pw ↦ b ∈ PW_UTF8_BYTES ∧ a ≥ 1 ∧ b ≤ 72) ∣ pw}" />
+    <org.eventb.core.axiom name="i16" org.eventb.core.label="axm29" org.eventb.core.predicate="REG_PASSWORD ≠ ∅" />
+    <org.eventb.core.axiom name="i17" org.eventb.core.label="axm30" org.eventb.core.predicate="VERIFY_PASSWORD ∈ LOGIN_PASSWORD ↔ PASSWORD_HASH" />
+    <org.eventb.core.axiom name="i18" org.eventb.core.label="axm31" org.eventb.core.predicate="REG_PASSWORD ⊆ dom(VERIFY_PASSWORD)" />
+    <org.eventb.core.axiom name="i19" org.eventb.core.label="axm32" org.eventb.core.predicate="SESSION_TTL = 28800" />
+    <org.eventb.core.axiom name="animPW1" org.eventb.core.label="axmAnimationPW1" org.eventb.core.predicate="partition(PASSWORD, {ANIM_PW_1}, {ANIM_PW_2})" />
+    <org.eventb.core.axiom name="animPW2" org.eventb.core.label="axmAnimationPW2" org.eventb.core.predicate="partition(PASSWORD_HASH, {ANIM_HASH_1}, {ANIM_HASH_2})" />
+    <org.eventb.core.axiom name="animPW3" org.eventb.core.label="axmAnimationPW3" org.eventb.core.predicate="PW_UTF16_LENGTH = {ANIM_PW_1 ↦ 8, ANIM_PW_2 ↦ 8}" />
+    <org.eventb.core.axiom name="animPW4" org.eventb.core.label="axmAnimationPW4" org.eventb.core.predicate="PW_UTF8_BYTES = {ANIM_PW_1 ↦ 8, ANIM_PW_2 ↦ 8}" />
+    <org.eventb.core.axiom name="animPW5" org.eventb.core.label="axmAnimationPW5" org.eventb.core.predicate="REG_PASSWORD = PASSWORD" />
+    <org.eventb.core.axiom name="animPW6" org.eventb.core.label="axmAnimationPW6" org.eventb.core.predicate="LOGIN_PASSWORD = PASSWORD" />
+    <org.eventb.core.axiom name="animPW7" org.eventb.core.label="axmAnimationPW7" org.eventb.core.predicate="VERIFY_PASSWORD = {ANIM_PW_1 ↦ ANIM_HASH_1, ANIM_PW_2 ↦ ANIM_HASH_2}" />
+</org.eventb.core.contextFile>

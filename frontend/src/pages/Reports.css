@@ -1,0 +1,283 @@
+@import "./HouseholdConsumption.css";
+.carbon-report-section {
+  display: grid;
+  gap: 14px;
+}
+.carbon-report-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.carbon-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 12px;
+}
+.carbon-kpi {
+  align-content: start;
+  gap: 7px;
+}
+.carbon-kpi span,
+.carbon-kpi small {
+  color: #7c2f79;
+}
+.carbon-kpi strong {
+  font-size: clamp(23px, 4vw, 32px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.carbon-metrics {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.carbon-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.carbon-metrics dt {
+  color: #7c2f79;
+}
+.carbon-metrics dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.carbon-details {
+  border-top: 1px solid #f0e4d3;
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.carbon-details summary {
+  cursor: pointer;
+  color: #3b2552;
+  font-weight: 600;
+}
+.carbon-details p {
+  margin-top: 8px;
+}
+.carbon-warning {
+  padding: 12px;
+  background: #fff3d7;
+  color: #744400;
+  border-radius: 8px;
+}
+.carbon-history-figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.carbon-history-scroll,
+.carbon-table-scroll {
+  overflow-x: auto;
+}
+.carbon-history-bars {
+  display: grid;
+  gap: 10px;
+  min-width: max-content;
+}
+.carbon-history-column {
+  display: grid;
+  gap: 7px;
+  text-align: center;
+  font-size: 12px;
+}
+.carbon-bar-value {
+  font-variant-numeric: tabular-nums;
+  min-height: 18px;
+  overflow-wrap: anywhere;
+}
+.carbon-bar-track {
+  height: 145px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    to top,
+    #f8f3eb 0,
+    #f8f3eb 1px,
+    transparent 1px,
+    transparent 36px
+  );
+  border-bottom: 1px solid #d2ba9b;
+}
+.carbon-bar-fill {
+  background: #4c2f69;
+  width: 65%;
+  max-width: 44px;
+  border-radius: 5px 5px 0 0;
+}
+.carbon-bar-open {
+  background: #c05abd;
+}
+.carbon-bar-missing {
+  width: 50%;
+  height: 5px;
+  border-top: 2px dashed #c76bc4;
+}
+.carbon-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 520px;
+  font-variant-numeric: tabular-nums;
+}
+.carbon-report-table caption {
+  padding: 10px;
+  font-weight: 600;
+  text-align: left;
+}
+.carbon-report-table th,
+.carbon-report-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #efe2d1;
+}
+.carbon-report-table thead {
+  background: #f8f3eb;
+}
+.carbon-month select {
+  border: 1px solid #d2ba9b;
+  border-radius: 8px;
+  padding: 10px;
+  color: #2a1a3a;
+  font: inherit;
+  background: #fff;
+}
+.carbon-comparison-value {
+  padding: 12px;
+  background: #f9f4ee;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.carbon-comparison-value strong {
+  font-size: 18px;
+}
+.carbon-limitations {
+  margin: 0;
+  padding-left: 20px;
+  color: #745521;
+  line-height: 1.6;
+}
+
+.carbon-bar-fill.carbon-bar-open {
+  background: #d47d1b;
+}
+.carbon-consumption-history {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border-top: 1px solid #dbe5de;
+  padding-top: 20px;
+}
+.carbon-consumption-history h4 {
+  margin: 0;
+  font-size: 18px;
+}
+.carbon-consumption-history .carbon-history-scroll:focus-visible,
+.carbon-consumption-history .carbon-table-scroll:focus-visible {
+  outline: 2px solid #216647;
+  outline-offset: 2px;
+}
+.carbon-consumption-history .carbon-bar-value {
+  min-height: 32px;
+  align-content: center;
+}
+.carbon-consumption-history .carbon-history-column small {
+  font-size: 11px;
+  color: #475f54;
+}
+.carbon-consumption-table th,
+.carbon-consumption-table td {
+  overflow-wrap: anywhere;
+}
+
+/* Keep wide tables and chart tracks inside their scrolling region. */
+.carbon-report-section,
+.carbon-history-figure,
+.carbon-consumption-history {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.carbon-history-scroll,
+.carbon-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+.carbon-history-scroll:focus-visible,
+.carbon-table-scroll:focus-visible {
+  outline: 2px solid #216647;
+  outline-offset: 2px;
+}
+/* Keep expanded detail tables scrollable within their own card. */
+.carbon-card:has(> .carbon-details),
+.carbon-details,
+.carbon-details::details-content {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.carbon-details .carbon-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.advice-grid {
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+}
+.savings-card {
+  align-content: start;
+}
+.savings-card h4 {
+  margin: 0;
+}
+.savings-card > p.carbon-muted {
+  min-height: 3em;
+}
+.advice-card > .advice-action {
+  margin-top: auto;
+}
+.advice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.45;
+}
+.advice-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  flex: 1 1 155px;
+}
+.advice-card .carbon-card-heading {
+  align-items: start;
+  gap: 8px;
+}
+.advice-action {
+  display: grid;
+  gap: 6px;
+}
+.advice-action button {
+  width: 100%;
+}
+.decision-list article {
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.overview-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

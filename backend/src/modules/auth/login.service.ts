@@ -2,24 +2,18 @@ import { z } from "zod";
 
 import { getPool } from "../../db/pool";
 
-import {
-  verifyPassword,
-} from "./password.service";
+import { verifyPassword } from "./password.service";
 
-const loginSchema = z.object({
-  email: z.string()
-    .trim()
-    .toLowerCase()
-    .max(254)
-    .email(),
+const loginSchema = z
+  .object({
+    email: z.string().trim().toLowerCase().max(254).email(),
 
-  password: z.string()
-    .min(1)
-    .refine(
-      (value) =>
-        Buffer.byteLength(value, "utf8") <= 72
-    ),
-}).strict();
+    password: z
+      .string()
+      .min(1)
+      .refine((value) => Buffer.byteLength(value, "utf8") <= 72),
+  })
+  .strict();
 
 interface UserRow {
   id: string;
@@ -27,16 +21,14 @@ interface UserRow {
   password_hash: string;
 }
 
-export async function loginUser(
-  input: unknown
-) {
+export async function loginUser(input: unknown) {
   const validated = loginSchema.parse(input);
 
   const result = await getPool().query<UserRow>(
     `SELECT id, email, password_hash
      FROM public.users
      WHERE email = $1`,
-    [validated.email]
+    [validated.email],
   );
 
   const user = result.rows[0];
@@ -45,10 +37,7 @@ export async function loginUser(
     throw new Error("INVALID_CREDENTIALS");
   }
 
-  const passwordMatches = await verifyPassword(
-    validated.password,
-    user.password_hash
-  );
+  const passwordMatches = await verifyPassword(validated.password, user.password_hash);
 
   if (!passwordMatches) {
     throw new Error("INVALID_CREDENTIALS");

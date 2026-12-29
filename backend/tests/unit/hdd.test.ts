@@ -1,13 +1,6 @@
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
-import {
-  calculateDailyHdd,
-  calculateMonthlyHdd,
-} from "../../src/modules/weather/hdd";
+import { calculateDailyHdd, calculateMonthlyHdd } from "../../src/modules/weather/hdd";
 
 describe("Heating Degree Days", () => {
   it("calculates HDD for freezing temperature", () => {
@@ -31,11 +24,9 @@ describe("Heating Degree Days", () => {
   });
 
   it("calculates a complete monthly HDD", () => {
-    const temperatures =
-      Array(30).fill(-5);
+    const temperatures = Array(30).fill(-5);
 
-    const result =
-      calculateMonthlyHdd(temperatures, 30);
+    const result = calculateMonthlyHdd(temperatures, 30);
 
     expect(result.totalHdd).toBe(690);
     expect(result.validDays).toBe(30);
@@ -43,14 +34,11 @@ describe("Heating Degree Days", () => {
   });
 
   it("rejects incomplete monthly comparison", () => {
-    const temperatures:
-      Array<number | null> =
-      Array(30).fill(-5);
+    const temperatures: Array<number | null> = Array(30).fill(-5);
 
     temperatures[0] = null;
 
-    const result =
-      calculateMonthlyHdd(temperatures, 30);
+    const result = calculateMonthlyHdd(temperatures, 30);
 
     expect(result.totalHdd).toBeNull();
     expect(result.partialHdd).toBe(667);
@@ -59,11 +47,6 @@ describe("Heating Degree Days", () => {
   });
 
   it("rejects an incorrect number of days", () => {
-    expect(() =>
-      calculateMonthlyHdd(
-        Array(29).fill(0),
-        30
-      )
-    ).toThrow("INVALID_DAY_COUNT");
+    expect(() => calculateMonthlyHdd(Array(29).fill(0), 30)).toThrow("INVALID_DAY_COUNT");
   });
 });

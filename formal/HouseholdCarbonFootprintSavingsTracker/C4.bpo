@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="HOUSEHOLD" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="USER" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="HEATING" org.eventb.core.type="ℙ(HEATING)"/>
+        <org.eventb.core.poIdentifier name="RESOURCE" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="WATER" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="ELECTRIC" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="OTHER" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="CENTRAL" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="GAS_HEATING" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="NATURAL_GAS" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="STOVE" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="MAX_QUANTITY" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="GAS_PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="ELECTRICITY" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITZ" org.eventb.core.predicate="partition(RESOURCE,{ELECTRICITY},{NATURAL_GAS},{WATER})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT[" org.eventb.core.predicate="partition(HEATING,{GAS_HEATING},{CENTRAL},{ELECTRIC},{STOVE},{OTHER})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#6"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT\" org.eventb.core.predicate="PROFILE={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n∈1 ‥ 30∧g∈BOOL∧t∈HEATING∧b∈BOOL∧e∈BOOL∧a∈BOOL∧d∈BOOL∧(b=TRUE⇒g=TRUE)∧(t=GAS_HEATING⇒g=TRUE∧b=TRUE) ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#7"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT]" org.eventb.core.predicate="GAS_PROFILE=PROFILE∩(1 ‥ 30 × ({TRUE} × (HEATING × (BOOL × (BOOL × (BOOL × BOOL))))))" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#8"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT^" org.eventb.core.predicate="MAX_QUANTITY=999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#9"/>
+        <org.eventb.core.poIdentifier name="CENT_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="MAX_TARGET" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="MAX_FACTOR" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="FACTOR" org.eventb.core.type="ℙ(RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="FACTOR_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT_" org.eventb.core.predicate="MAX_FACTOR=999999999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i7"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT`" org.eventb.core.predicate="MAX_TARGET=99999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i8"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITa" org.eventb.core.predicate="FACTOR_SCALE=1000000000000" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i9"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITb" org.eventb.core.predicate="CENT_SCALE=10000000000000" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i10"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITc" org.eventb.core.predicate="FACTOR∈RESOURCE → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i11"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITd" org.eventb.core.predicate="FACTOR={ELECTRICITY ↦ 462000000000,NATURAL_GAS ↦ 1936536910000,WATER ↦ 191300000000}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i12"/>
+        <org.eventb.core.poIdentifier name="HDD_CLASS" org.eventb.core.type="ℙ(HDD_CLASS)"/>
+        <org.eventb.core.poIdentifier name="FORECAST_SIGNAL" org.eventb.core.type="ℙ(FORECAST_SIGNAL)"/>
+        <org.eventb.core.poIdentifier name="MEMBER_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="FROST_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="GARDEN_PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="COLD_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="SNOW_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="HOT_DRY_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="AC_PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="DAY_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="MONTH_LENGTH" org.eventb.core.type="ℙ(ℤ×ℤ)"/>
+        <org.eventb.core.poIdentifier name="HDD_INCREASED" org.eventb.core.type="HDD_CLASS"/>
+        <org.eventb.core.poIdentifier name="HDD_BOTH_ZERO" org.eventb.core.type="HDD_CLASS"/>
+        <org.eventb.core.poIdentifier name="HOT_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="WIND_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="RAIN_SIGNAL" org.eventb.core.type="FORECAST_SIGNAL"/>
+        <org.eventb.core.poIdentifier name="HDD_DECREASED" org.eventb.core.type="HDD_CLASS"/>
+        <org.eventb.core.poIdentifier name="HDD_SIMILAR" org.eventb.core.type="HDD_CLASS"/>
+        <org.eventb.core.poIdentifier name="HDD_STARTED" org.eventb.core.type="HDD_CLASS"/>
+        <org.eventb.core.poIdentifier name="GAS_CONTEXT" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))×(BOOL×(HEATING×BOOL)))"/>
+        <org.eventb.core.poIdentifier name="SAVING_CONTEXT" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))×(ℤ×(BOOL×(BOOL×(BOOL×BOOL)))))"/>
+        <org.eventb.core.poIdentifier name="MEMBERS" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))×ℤ)"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAM" org.eventb.core.predicate="MONTH_LENGTH∈ℕ1 → 28 ‥ 31" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i24"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAN" org.eventb.core.predicate="MEMBER_SCALE=2329089562800" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i25"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAO" org.eventb.core.predicate="MEMBERS∈PROFILE → 1 ‥ 30" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i26"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAP" org.eventb.core.predicate="MEMBERS={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))∈PROFILE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d))))) ↦ n}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i27"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAQ" org.eventb.core.predicate="GAS_CONTEXT∈PROFILE → BOOL × (HEATING × BOOL)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i28"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAR" org.eventb.core.predicate="GAS_CONTEXT={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))∈PROFILE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d))))) ↦ (g ↦ (t ↦ b))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i29"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAS" org.eventb.core.predicate="SAVING_CONTEXT∈PROFILE → 1 ‥ 30 × (BOOL × (BOOL × (BOOL × BOOL)))" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i30"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAT" org.eventb.core.predicate="SAVING_CONTEXT={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))∈PROFILE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d))))) ↦ (n ↦ (g ↦ (e ↦ (a ↦ d))))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i31"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAU" org.eventb.core.predicate="GARDEN_PROFILE={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))∈PROFILE∧d=TRUE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i32"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAV" org.eventb.core.predicate="AC_PROFILE={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))∈PROFILE∧a=TRUE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i33"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAW" org.eventb.core.predicate="partition(FORECAST_SIGNAL,{FROST_SIGNAL},{SNOW_SIGNAL},{COLD_SIGNAL},{RAIN_SIGNAL},{HOT_DRY_SIGNAL},{HOT_SIGNAL},{WIND_SIGNAL})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i34"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAX" org.eventb.core.predicate="partition(HDD_CLASS,{HDD_INCREASED},{HDD_DECREASED},{HDD_SIMILAR},{HDD_BOTH_ZERO},{HDD_STARTED})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i35"/>
+        <org.eventb.core.poPredicate name="FORECAST_SIGNAY" org.eventb.core.predicate="DAY_SCALE=377580" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C3.buc|org.eventb.core.contextFile#C3|org.eventb.core.axiom#i36"/>
+        <org.eventb.core.poIdentifier name="EMAIL" org.eventb.core.type="ℙ(EMAIL)"/>
+        <org.eventb.core.poIdentifier name="PASSWORD_HASH" org.eventb.core.type="ℙ(PASSWORD_HASH)"/>
+        <org.eventb.core.poIdentifier name="SESSION_ID" org.eventb.core.type="ℙ(SESSION_ID)"/>
+        <org.eventb.core.poIdentifier name="PASSWORD" org.eventb.core.type="ℙ(PASSWORD)"/>
+        <org.eventb.core.poIdentifier name="PW_UTF8_BYTES" org.eventb.core.type="ℙ(PASSWORD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="PW_UTF16_LENGTH" org.eventb.core.type="ℙ(PASSWORD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="LOGIN_PASSWORD" org.eventb.core.type="ℙ(PASSWORD)"/>
+        <org.eventb.core.poIdentifier name="VERIFY_PASSWORD" org.eventb.core.type="ℙ(PASSWORD×PASSWORD_HASH)"/>
+        <org.eventb.core.poIdentifier name="REG_PASSWORD" org.eventb.core.type="ℙ(PASSWORD)"/>
+        <org.eventb.core.poIdentifier name="SESSION_TTL" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/C4.bpo|org.eventb.core.poFile#C4|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="PW_UTF16_LENGTH∈PASSWORD → ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i12"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="PW_UTF8_BYTES∈PASSWORD → ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i13"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="REG_PASSWORD={pw⦂PASSWORD·pw∈PASSWORD∧(∃a⦂ℤ,b⦂ℤ·pw ↦ a∈PW_UTF16_LENGTH∧pw ↦ b∈PW_UTF8_BYTES∧a≥8∧b≤72) ∣ pw}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i14"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="LOGIN_PASSWORD={pw⦂PASSWORD·pw∈PASSWORD∧(∃a⦂ℤ,b⦂ℤ·pw ↦ a∈PW_UTF16_LENGTH∧pw ↦ b∈PW_UTF8_BYTES∧a≥1∧b≤72) ∣ pw}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i15"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="REG_PASSWORD≠(∅ ⦂ ℙ(PASSWORD))" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i16"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="VERIFY_PASSWORD∈LOGIN_PASSWORD ↔ PASSWORD_HASH" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i17"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="REG_PASSWORD⊆dom(VERIFY_PASSWORD)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i18"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="SESSION_TTL=28800" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C4.buc|org.eventb.core.contextFile#C4|org.eventb.core.axiom#i19"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

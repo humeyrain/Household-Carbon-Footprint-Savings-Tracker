@@ -1,0 +1,11 @@
+START
+Index Manager
+MARKER HouseholdCarbonFootprintSavingsTracker Project 'HouseholdCarbonFootprintSavingsTracker' has no explicit encoding set
+SMT ["CVC4" bundled "CVC4 (bundled)" "--finite-model-find --fmf-inst-engine" enabled, "Z3" bundled "Z3 (bundled)" "" enabled, "veriT" bundled "veriT (bundled)" "--disable-print-success --disable-banner --proof=- --proof-version=1 --proof-prune" enabled, "CVC3" bundled "CVC3 (bundled)" "" enabled]
+M0 proven 9 / 9
+M1 proven 43 / 43
+M2 proven 11 / 11
+M3 proven 37 / 37
+M4 proven 55 / 55
+M5 proven 32 / 32
+DONE

@@ -1,0 +1,191 @@
+.authenticated-shell {
+  min-height: 100vh;
+  background: #f8f2ea;
+  color: #2a1a3a;
+}
+
+.authenticated-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 24px;
+  background: #2a1a3a;
+  color: #ffffff;
+}
+
+.authenticated-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.authenticated-brand span {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.authenticated-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.authenticated-email {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.authenticated-logout {
+  padding: 10px 18px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.authenticated-logout:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.authenticated-logout:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.authenticated-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #efe2d1;
+}
+
+.authenticated-navigation a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #2a1a3a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.authenticated-navigation a.active {
+  background: #432a5d;
+  color: #ffffff;
+}
+
+.authenticated-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.authenticated-error {
+  padding: 12px;
+  margin: 16px 24px;
+  border: 1px solid #e9b5b5;
+  border-radius: 8px;
+  background: #fce8e8;
+  color: #9b2222;
+}
+
+@media (max-width: 600px) {
+  .authenticated-toolbar,
+  .authenticated-navigation,
+  .authenticated-content {
+    padding: 14px;
+  }
+
+  .authenticated-account {
+    width: 100%;
+  }
+}
+
+.authenticated-toolbar {
+  border-bottom: 4px solid #d47d1b;
+}
+.account-deletion {
+  margin: 16px auto;
+  width: calc(100% - 32px);
+  max-width: 680px;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e9b5b5;
+  border-radius: 12px;
+}
+.account-deletion form {
+  display: grid;
+  gap: 12px;
+}
+.account-deletion input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #aab8b0;
+  border-radius: 6px;
+  font: inherit;
+}
+.account-deletion-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.account-deletion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.account-deletion-actions button {
+  padding: 10px 16px;
+  border: 1px solid #9b2222;
+  border-radius: 8px;
+  background: #fff;
+  color: #9b2222;
+  font: inherit;
+  cursor: pointer;
+}
+.account-deletion-actions button[type="submit"] {
+  background: #9b2222;
+  color: #fff;
+}
+.account-deletion-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.account-deletion .authenticated-error {
+  margin: 0;
+}
+
+.authenticated-account,
+.authenticated-email,
+.authenticated-content {
+  min-width: 0;
+  max-width: 100%;
+}
+.authenticated-content {
+  max-width: 1200px;
+}
+
+.account-controls {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px 20px;
+  text-align: right;
+}
+.account-controls .authenticated-logout {
+  color: #7c2f79;
+  border-color: currentColor;
+}
+.account-main {
+  min-height: 100vh;
+}

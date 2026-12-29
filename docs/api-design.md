@@ -1,3 +1,5 @@
+> Historical design baseline. For the current implemented endpoints, request protection and status codes, see [implemented-api.md](implemented-api.md). The provisional per-session CSRF token design was replaced by same-origin mandatory custom-header and Origin validation.
+
 # Household Carbon Footprint & Savings Tracker
 
 # REST API Design Document
@@ -1802,6 +1804,15 @@ transactionally using the default profile.
 
 The monthly context shall be confirmed
 before later consumption entry.
+
+Implementation note: the initial UI requires explicit confirmation of
+the planned monthly household profile via PUT /api/household/months/:month
+before PUT /api/goals/:month. A missing context is not created silently.
+Saved future goals are pending; when the month arrives the user may
+review or update the saved profile. Future consumption remains prohibited,
+and future months do not display observed savings reports. Valid calendar
+months use YYYY-MM (0001–9999).
+
 
 Successful creation:
 
