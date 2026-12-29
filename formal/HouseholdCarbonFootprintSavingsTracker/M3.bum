@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="i1" org.eventb.core.target="M2" />
+    <org.eventb.core.seesContext name="i2" org.eventb.core.target="C3" />
+    <org.eventb.core.variable name="i3" org.eventb.core.identifier="users" />
+    <org.eventb.core.variable name="i4" org.eventb.core.identifier="households" />
+    <org.eventb.core.variable name="i5" org.eventb.core.identifier="owner" />
+    <org.eventb.core.variable name="i6" org.eventb.core.identifier="loggedIn" />
+    <org.eventb.core.variable name="i7" org.eventb.core.identifier="profiles" />
+    <org.eventb.core.variable name="i8" org.eventb.core.identifier="monthlyProfiles" />
+    <org.eventb.core.variable name="i9" org.eventb.core.identifier="confirmedMonths" />
+    <org.eventb.core.variable name="i10" org.eventb.core.identifier="consumption" />
+    <org.eventb.core.variable name="i11" org.eventb.core.identifier="currentMonth" />
+    <org.eventb.core.variable name="i12" org.eventb.core.identifier="recordFactors" />
+    <org.eventb.core.variable name="i13" org.eventb.core.identifier="goals" />
+    <org.eventb.core.variable name="i14" org.eventb.core.identifier="observedTemperature" />
+    <org.eventb.core.variable name="i15" org.eventb.core.identifier="dailyHdd" />
+    <org.eventb.core.variable name="i16" org.eventb.core.identifier="clock" />
+    <org.eventb.core.variable name="i17" org.eventb.core.identifier="forecastExpiry" />
+    <org.eventb.core.variable name="i18" org.eventb.core.identifier="forecastEvidence" />
+    <org.eventb.core.invariant name="i19" org.eventb.core.label="inv15" org.eventb.core.predicate="observedTemperature ∈ (ℕ1 × (1‥31)) ⇸ (−10000‥7000)" />
+    <org.eventb.core.invariant name="i20" org.eventb.core.label="inv16" org.eventb.core.predicate="dom(observedTemperature) ⊆ (1‥currentMonth) × (1‥31)" />
+    <org.eventb.core.invariant name="i21" org.eventb.core.label="inv17" org.eventb.core.predicate="dailyHdd ∈ dom(observedTemperature) → (0‥11800)" />
+    <org.eventb.core.invariant name="i22" org.eventb.core.label="inv18" org.eventb.core.predicate="∀k,t,v · k ↦ t ∈ observedTemperature ∧ k ↦ v ∈ dailyHdd ⇒ ((t ≤ 1500 ⇒ v = 1800 − t) ∧ (t &gt; 1500 ⇒ v = 0))" />
+    <org.eventb.core.invariant name="i23" org.eventb.core.label="inv19" org.eventb.core.predicate="clock ∈ ℕ" />
+    <org.eventb.core.invariant name="i24" org.eventb.core.label="inv20" org.eventb.core.predicate="forecastExpiry ∈ ℕ" />
+    <org.eventb.core.invariant name="i25" org.eventb.core.label="inv21" org.eventb.core.predicate="forecastExpiry ≤ clock + 10800" />
+    <org.eventb.core.invariant name="i26" org.eventb.core.label="inv22" org.eventb.core.predicate="forecastEvidence ∈ FORECAST_SIGNAL ↔ ℕ" />
+    <org.eventb.core.invariant name="i27" org.eventb.core.label="inv23" org.eventb.core.predicate="∀m,d · m ↦ d ∈ dom(observedTemperature) ⇒ (∃n · m ↦ n ∈ MONTH_LENGTH ∧ d ∈ 1‥n)" />
+    <org.eventb.core.event name="i28" org.eventb.core.label="INITIALISATION" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.action name="i1" org.eventb.core.label="act12" org.eventb.core.assignment="observedTemperature ≔ ∅" />
+        <org.eventb.core.action name="i2" org.eventb.core.label="act13" org.eventb.core.assignment="dailyHdd ≔ ∅" />
+        <org.eventb.core.action name="i3" org.eventb.core.label="act14" org.eventb.core.assignment="clock ≔ 0" />
+        <org.eventb.core.action name="i4" org.eventb.core.label="act15" org.eventb.core.assignment="forecastExpiry ≔ 0" />
+        <org.eventb.core.action name="i5" org.eventb.core.label="act16" org.eventb.core.assignment="forecastEvidence ≔ ∅" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i29" org.eventb.core.label="RegisterUser" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RegisterUser" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i30" org.eventb.core.label="Login" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Login" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i31" org.eventb.core.label="Logout" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Logout" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i32" org.eventb.core.label="DeleteAccount" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteAccount" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i33" org.eventb.core.label="SaveHouseholdProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveHouseholdProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i34" org.eventb.core.label="SaveMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveMonthlyProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i35" org.eventb.core.label="SaveFutureMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveFutureMonthlyProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i36" org.eventb.core.label="AddConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AddConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i37" org.eventb.core.label="UpdateConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="UpdateConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i38" org.eventb.core.label="DeleteConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i39" org.eventb.core.label="AdvanceMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AdvanceMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i40" org.eventb.core.label="SaveGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveGoal" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i41" org.eventb.core.label="ReadResourceEmission" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadResourceEmission" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i42" org.eventb.core.label="ReadMissingContext" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadMissingContext" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i43" org.eventb.core.label="ReadIncompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadIncompleteMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i44" org.eventb.core.label="ReadCompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCompleteMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i45" org.eventb.core.label="ReadNoGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoGoal" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i46" org.eventb.core.label="ReadGoalPending" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalPending" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i47" org.eventb.core.label="ReadGoalMet" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalMet" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i48" org.eventb.core.label="ReadGoalExceeded" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalExceeded" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i49" org.eventb.core.label="RecordObservedDay" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="d" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="t" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="v" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grd1" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grd2" org.eventb.core.predicate="d ∈ 1‥MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grd3" org.eventb.core.predicate="t ∈ −10000‥7000" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grd4" org.eventb.core.predicate="v ∈ 0‥11800" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grd5" org.eventb.core.predicate="t ≤ 1500 ⇒ v = 1800 − t" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grd6" org.eventb.core.predicate="t &gt; 1500 ⇒ v = 0" />
+        <org.eventb.core.action name="i11" org.eventb.core.label="act1" org.eventb.core.assignment="observedTemperature ≔ ({m ↦ d} ⩤ observedTemperature) ∪ {(m ↦ d) ↦ t}" />
+        <org.eventb.core.action name="i12" org.eventb.core.label="act2" org.eventb.core.assignment="dailyHdd ≔ ({m ↦ d} ⩤ dailyHdd) ∪ {(m ↦ d) ↦ v}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i50" org.eventb.core.label="RemoveObservedDay" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="d" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grd1" org.eventb.core.predicate="m ↦ d ∈ dom(observedTemperature)" />
+        <org.eventb.core.action name="i4" org.eventb.core.label="act1" org.eventb.core.assignment="observedTemperature ≔ {m ↦ d} ⩤ observedTemperature" />
+        <org.eventb.core.action name="i5" org.eventb.core.label="act2" org.eventb.core.assignment="dailyHdd ≔ {m ↦ d} ⩤ dailyHdd" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i51" org.eventb.core.label="ReadMissingHDD" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="n" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grd2" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grd3" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grd4" org.eventb.core.predicate="¬({m} × (1‥n) ⊆ dom(dailyHdd))" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i52" org.eventb.core.label="ReadCompleteHDD" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="totalHdd" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grd2" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grd3" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grd4" org.eventb.core.predicate="{m} × (1‥n) ⊆ dom(dailyHdd)" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grd5" org.eventb.core.predicate="prefix ∈ (0‥n) → ℕ" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grd6" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grd7" org.eventb.core.predicate="∀i,v,x,y · i ∈ 1‥n ∧ (m ↦ i) ↦ v ∈ dailyHdd ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grd8" org.eventb.core.predicate="n ↦ totalHdd ∈ prefix" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i53" org.eventb.core.label="AdvanceClock" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="now" />
+        <org.eventb.core.guard name="i2" org.eventb.core.label="grd1" org.eventb.core.predicate="now ∈ ℕ" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grd2" org.eventb.core.predicate="now ≥ clock" />
+        <org.eventb.core.action name="i4" org.eventb.core.label="act1" org.eventb.core.assignment="clock ≔ now" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i54" org.eventb.core.label="PublishForecast" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="expiry" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="facts" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grd1" org.eventb.core.predicate="expiry ∈ (clock + 1)‥(clock + 10800)" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grd2" org.eventb.core.predicate="facts ∈ FORECAST_SIGNAL ↔ ℕ" />
+        <org.eventb.core.action name="i5" org.eventb.core.label="act1" org.eventb.core.assignment="forecastExpiry ≔ expiry" />
+        <org.eventb.core.action name="i6" org.eventb.core.label="act2" org.eventb.core.assignment="forecastEvidence ≔ facts" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i55" org.eventb.core.label="InvalidateForecast" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.action name="i1" org.eventb.core.label="act1" org.eventb.core.assignment="forecastExpiry ≔ 0" />
+        <org.eventb.core.action name="i2" org.eventb.core.label="act2" org.eventb.core.assignment="forecastEvidence ≔ ∅" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i56" org.eventb.core.label="ReadForecastUnavailable" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.guard name="i2" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grd2" org.eventb.core.predicate="forecastExpiry ≤ clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i57" org.eventb.core.label="ReadForecastAdvice" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="signal" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="cutoff" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grd4" org.eventb.core.predicate="forecastExpiry &gt; clock" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grd5" org.eventb.core.predicate="signal ∈ FORECAST_SIGNAL" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grd6" org.eventb.core.predicate="signal ↦ cutoff ∈ forecastEvidence" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grd7" org.eventb.core.predicate="cutoff ≥ clock" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grd8" org.eventb.core.predicate="signal ∈ {RAIN_SIGNAL,HOT_DRY_SIGNAL} ⇒ h ∈ profiles∼[GARDEN_PROFILE]" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grd9" org.eventb.core.predicate="signal = HOT_SIGNAL ⇒ h ∈ profiles∼[AC_PROFILE]" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i58" org.eventb.core.label="ReadComparison" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="k" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="order" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="metrics" />
+        <org.eventb.core.parameter name="i12" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i13" org.eventb.core.identifier="referenceSum" />
+        <org.eventb.core.parameter name="i14" org.eventb.core.identifier="currentValue" />
+        <org.eventb.core.parameter name="i15" org.eventb.core.identifier="deltaNumerator" />
+        <org.eventb.core.parameter name="i16" org.eventb.core.identifier="reductionNumerator" />
+        <org.eventb.core.parameter name="i17" org.eventb.core.identifier="percentDefined" />
+        <org.eventb.core.parameter name="i18" org.eventb.core.identifier="highIncrease" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ valid" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd11" org.eventb.core.predicate="refs ≠ ∅" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd12" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i31" org.eventb.core.label="grd13" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i32" org.eventb.core.label="grd14" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i33" org.eventb.core.label="grd15" org.eventb.core.predicate="r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)" />
+        <org.eventb.core.guard name="i34" org.eventb.core.label="grd16" org.eventb.core.predicate="r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid" />
+        <org.eventb.core.guard name="i35" org.eventb.core.label="grd17" org.eventb.core.predicate="r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)" />
+        <org.eventb.core.guard name="i36" org.eventb.core.label="grd18" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}" />
+        <org.eventb.core.guard name="i37" org.eventb.core.label="grd19" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}" />
+        <org.eventb.core.guard name="i38" org.eventb.core.label="grd20" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)" />
+        <org.eventb.core.guard name="i39" org.eventb.core.label="grd21" org.eventb.core.predicate="order ∈ (1‥k) ⤖ refs" />
+        <org.eventb.core.guard name="i40" org.eventb.core.label="grd22" org.eventb.core.predicate="metrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i41" org.eventb.core.label="grd23" org.eventb.core.predicate="∀j,q,v · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ r = NATURAL_GAS ⇒ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i42" org.eventb.core.label="grd24" org.eventb.core.predicate="∀j,q,v,pp,n · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ pp ↦ n ∈ MEMBERS ∧ r ≠ NATURAL_GAS ⇒ n ∗ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i43" org.eventb.core.label="grd25" org.eventb.core.predicate="prefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i44" org.eventb.core.label="grd26" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i45" org.eventb.core.label="grd27" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ metrics ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i46" org.eventb.core.label="grd28" org.eventb.core.predicate="k ↦ referenceSum ∈ prefix" />
+        <org.eventb.core.guard name="i47" org.eventb.core.label="grd29" org.eventb.core.predicate="m ↦ currentValue ∈ metrics" />
+        <org.eventb.core.guard name="i48" org.eventb.core.label="grd30" org.eventb.core.predicate="deltaNumerator = k ∗ currentValue − referenceSum" />
+        <org.eventb.core.guard name="i49" org.eventb.core.label="grd31" org.eventb.core.predicate="reductionNumerator = referenceSum − k ∗ currentValue" />
+        <org.eventb.core.guard name="i50" org.eventb.core.label="grd32" org.eventb.core.predicate="percentDefined ∈ BOOL" />
+        <org.eventb.core.guard name="i51" org.eventb.core.label="grd33" org.eventb.core.predicate="percentDefined = TRUE ⇔ referenceSum &gt; 0" />
+        <org.eventb.core.guard name="i52" org.eventb.core.label="grd34" org.eventb.core.predicate="highIncrease ∈ BOOL" />
+        <org.eventb.core.guard name="i53" org.eventb.core.label="grd35" org.eventb.core.predicate="highIncrease = TRUE ⇔ referenceSum &gt; 0 ∧ 5 ∗ k ∗ currentValue &gt; 6 ∗ referenceSum" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i59" org.eventb.core.label="ReadNoComparableHistory" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grd10" org.eventb.core.predicate="(r ≠ NATURAL_GAS ∧ valid = ∅) ∨ (r = NATURAL_GAS ∧ comparable = ∅)" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i60" org.eventb.core.label="ReadHouseholdSavings" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="k" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="order" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="qPrefix" />
+        <org.eventb.core.parameter name="i12" org.eventb.core.identifier="ePrefix" />
+        <org.eventb.core.parameter name="i13" org.eventb.core.identifier="qSum" />
+        <org.eventb.core.parameter name="i14" org.eventb.core.identifier="eSum" />
+        <org.eventb.core.parameter name="i15" org.eventb.core.identifier="qNow" />
+        <org.eventb.core.parameter name="i16" org.eventb.core.identifier="fNow" />
+        <org.eventb.core.parameter name="i17" org.eventb.core.identifier="quantityReductionNumerator" />
+        <org.eventb.core.parameter name="i18" org.eventb.core.identifier="emissionReductionNumerator" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ valid" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd11" org.eventb.core.predicate="refs ≠ ∅" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd12" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i31" org.eventb.core.label="grd13" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i32" org.eventb.core.label="grd14" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i33" org.eventb.core.label="grd15" org.eventb.core.predicate="r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)" />
+        <org.eventb.core.guard name="i34" org.eventb.core.label="grd16" org.eventb.core.predicate="r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid" />
+        <org.eventb.core.guard name="i35" org.eventb.core.label="grd17" org.eventb.core.predicate="r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)" />
+        <org.eventb.core.guard name="i36" org.eventb.core.label="grd18" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}" />
+        <org.eventb.core.guard name="i37" org.eventb.core.label="grd19" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}" />
+        <org.eventb.core.guard name="i38" org.eventb.core.label="grd20" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)" />
+        <org.eventb.core.guard name="i39" org.eventb.core.label="grd21" org.eventb.core.predicate="∀j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ SAVING_CONTEXT ⇒ pp ↦ s ∈ SAVING_CONTEXT" />
+        <org.eventb.core.guard name="i40" org.eventb.core.label="grd22" org.eventb.core.predicate="order ∈ (1‥k) ⤖ refs" />
+        <org.eventb.core.guard name="i41" org.eventb.core.label="grd23" org.eventb.core.predicate="qPrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i42" org.eventb.core.label="grd24" org.eventb.core.predicate="ePrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i43" org.eventb.core.label="grd25" org.eventb.core.predicate="0 ↦ 0 ∈ qPrefix" />
+        <org.eventb.core.guard name="i44" org.eventb.core.label="grd26" org.eventb.core.predicate="0 ↦ 0 ∈ ePrefix" />
+        <org.eventb.core.guard name="i45" org.eventb.core.label="grd27" org.eventb.core.predicate="∀i,j,q,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ (i − 1) ↦ x ∈ qPrefix ∧ i ↦ y ∈ qPrefix ⇒ y = x + q" />
+        <org.eventb.core.guard name="i46" org.eventb.core.label="grd28" org.eventb.core.predicate="∀i,j,q,f,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ ((h ↦ j) ↦ r) ↦ f ∈ recordFactors ∧ (i − 1) ↦ x ∈ ePrefix ∧ i ↦ y ∈ ePrefix ⇒ y = x + q ∗ f" />
+        <org.eventb.core.guard name="i47" org.eventb.core.label="grd29" org.eventb.core.predicate="k ↦ qSum ∈ qPrefix" />
+        <org.eventb.core.guard name="i48" org.eventb.core.label="grd30" org.eventb.core.predicate="k ↦ eSum ∈ ePrefix" />
+        <org.eventb.core.guard name="i49" org.eventb.core.label="grd31" org.eventb.core.predicate="((h ↦ m) ↦ r) ↦ qNow ∈ consumption" />
+        <org.eventb.core.guard name="i50" org.eventb.core.label="grd32" org.eventb.core.predicate="((h ↦ m) ↦ r) ↦ fNow ∈ recordFactors" />
+        <org.eventb.core.guard name="i51" org.eventb.core.label="grd33" org.eventb.core.predicate="quantityReductionNumerator = qSum − k ∗ qNow" />
+        <org.eventb.core.guard name="i52" org.eventb.core.label="grd34" org.eventb.core.predicate="emissionReductionNumerator = eSum − k ∗ qNow ∗ fNow" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i61" org.eventb.core.label="ReadHighIncreaseAdvice" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="k" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="order" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="metrics" />
+        <org.eventb.core.parameter name="i12" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i13" org.eventb.core.identifier="referenceSum" />
+        <org.eventb.core.parameter name="i14" org.eventb.core.identifier="currentValue" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ valid" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd11" org.eventb.core.predicate="refs ≠ ∅" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd12" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd13" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd14" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd15" org.eventb.core.predicate="r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd16" org.eventb.core.predicate="r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid" />
+        <org.eventb.core.guard name="i31" org.eventb.core.label="grd17" org.eventb.core.predicate="r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)" />
+        <org.eventb.core.guard name="i32" org.eventb.core.label="grd18" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}" />
+        <org.eventb.core.guard name="i33" org.eventb.core.label="grd19" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}" />
+        <org.eventb.core.guard name="i34" org.eventb.core.label="grd20" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)" />
+        <org.eventb.core.guard name="i35" org.eventb.core.label="grd21" org.eventb.core.predicate="order ∈ (1‥k) ⤖ refs" />
+        <org.eventb.core.guard name="i36" org.eventb.core.label="grd22" org.eventb.core.predicate="metrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i37" org.eventb.core.label="grd23" org.eventb.core.predicate="∀j,q,v · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ r = NATURAL_GAS ⇒ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i38" org.eventb.core.label="grd24" org.eventb.core.predicate="∀j,q,v,pp,n · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ pp ↦ n ∈ MEMBERS ∧ r ≠ NATURAL_GAS ⇒ n ∗ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i39" org.eventb.core.label="grd25" org.eventb.core.predicate="prefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i40" org.eventb.core.label="grd26" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i41" org.eventb.core.label="grd27" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ metrics ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i42" org.eventb.core.label="grd28" org.eventb.core.predicate="k ↦ referenceSum ∈ prefix" />
+        <org.eventb.core.guard name="i43" org.eventb.core.label="grd29" org.eventb.core.predicate="m ↦ currentValue ∈ metrics" />
+        <org.eventb.core.guard name="i44" org.eventb.core.label="grd30" org.eventb.core.predicate="referenceSum &gt; 0" />
+        <org.eventb.core.guard name="i45" org.eventb.core.label="grd31" org.eventb.core.predicate="5 ∗ k ∗ currentValue &gt; 6 ∗ referenceSum" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i62" org.eventb.core.label="ReadHDDUnavailable" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="k" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ valid" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd11" org.eventb.core.predicate="refs ≠ ∅" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd12" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd13" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd14" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd15" org.eventb.core.predicate="r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd16" org.eventb.core.predicate="r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd17" org.eventb.core.predicate="r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd18" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd19" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd20" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd21" org.eventb.core.predicate="¬(∀j,n · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ⇒ {j} × (1‥n) ⊆ dom(dailyHdd))" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i63" org.eventb.core.label="ReadHDDComparison" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="valid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="comparable" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="k" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="order" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="sameDays" />
+        <org.eventb.core.parameter name="i12" org.eventb.core.identifier="dayPrefix" />
+        <org.eventb.core.parameter name="i13" org.eventb.core.identifier="hddMetrics" />
+        <org.eventb.core.parameter name="i14" org.eventb.core.identifier="refPrefix" />
+        <org.eventb.core.parameter name="i15" org.eventb.core.identifier="refHdd" />
+        <org.eventb.core.parameter name="i16" org.eventb.core.identifier="curHdd" />
+        <org.eventb.core.parameter name="i17" org.eventb.core.identifier="classification" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd5" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd8" org.eventb.core.predicate="valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd9" org.eventb.core.predicate="comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ valid" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd11" org.eventb.core.predicate="refs ≠ ∅" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd12" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd13" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i31" org.eventb.core.label="grd14" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i32" org.eventb.core.label="grd15" org.eventb.core.predicate="r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)" />
+        <org.eventb.core.guard name="i33" org.eventb.core.label="grd16" org.eventb.core.predicate="r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid" />
+        <org.eventb.core.guard name="i34" org.eventb.core.label="grd17" org.eventb.core.predicate="r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)" />
+        <org.eventb.core.guard name="i35" org.eventb.core.label="grd18" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}" />
+        <org.eventb.core.guard name="i36" org.eventb.core.label="grd19" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}" />
+        <org.eventb.core.guard name="i37" org.eventb.core.label="grd20" org.eventb.core.predicate="r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)" />
+        <org.eventb.core.guard name="i38" org.eventb.core.label="grd21" org.eventb.core.predicate="∀j,n · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ⇒ {j} × (1‥n) ⊆ dom(dailyHdd)" />
+        <org.eventb.core.guard name="i39" org.eventb.core.label="grd22" org.eventb.core.predicate="order ∈ (1‥k) ⤖ refs" />
+        <org.eventb.core.guard name="i40" org.eventb.core.label="grd23" org.eventb.core.predicate="sameDays ∈ BOOL" />
+        <org.eventb.core.guard name="i41" org.eventb.core.label="grd24" org.eventb.core.predicate="sameDays = TRUE ⇔ (∀j,n · j ∈ refs ∧ m ↦ n ∈ MONTH_LENGTH ⇒ j ↦ n ∈ MONTH_LENGTH)" />
+        <org.eventb.core.guard name="i42" org.eventb.core.label="grd25" org.eventb.core.predicate="dayPrefix ∈ (refs ∪ {m}) → ((0‥31) → ℕ)" />
+        <org.eventb.core.guard name="i43" org.eventb.core.label="grd26" org.eventb.core.predicate="∀j,pf · j ∈ refs ∪ {m} ∧ j ↦ pf ∈ dayPrefix ⇒ 0 ↦ 0 ∈ pf" />
+        <org.eventb.core.guard name="i44" org.eventb.core.label="grd27" org.eventb.core.predicate="∀j,n,i,pf,v,x,y · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ i ∈ 1‥n ∧ j ↦ pf ∈ dayPrefix ∧ (j ↦ i) ↦ v ∈ dailyHdd ∧ (i − 1) ↦ x ∈ pf ∧ i ↦ y ∈ pf ⇒ y = x + v" />
+        <org.eventb.core.guard name="i45" org.eventb.core.label="grd28" org.eventb.core.predicate="hddMetrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i46" org.eventb.core.label="grd29" org.eventb.core.predicate="∀j,n,pf,v,x · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ j ↦ pf ∈ dayPrefix ∧ n ↦ v ∈ pf ∧ j ↦ x ∈ hddMetrics ⇒ ((sameDays = TRUE ⇒ x = v ∗ DAY_SCALE) ∧ (sameDays = FALSE ⇒ n ∗ x = v ∗ DAY_SCALE))" />
+        <org.eventb.core.guard name="i47" org.eventb.core.label="grd30" org.eventb.core.predicate="refPrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i48" org.eventb.core.label="grd31" org.eventb.core.predicate="0 ↦ 0 ∈ refPrefix" />
+        <org.eventb.core.guard name="i49" org.eventb.core.label="grd32" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ hddMetrics ∧ (i − 1) ↦ x ∈ refPrefix ∧ i ↦ y ∈ refPrefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i50" org.eventb.core.label="grd33" org.eventb.core.predicate="k ↦ refHdd ∈ refPrefix" />
+        <org.eventb.core.guard name="i51" org.eventb.core.label="grd34" org.eventb.core.predicate="m ↦ curHdd ∈ hddMetrics" />
+        <org.eventb.core.guard name="i52" org.eventb.core.label="grd35" org.eventb.core.predicate="classification ∈ HDD_CLASS" />
+        <org.eventb.core.guard name="i53" org.eventb.core.label="grd36" org.eventb.core.predicate="refHdd = 0 ∧ curHdd = 0 ⇒ classification = HDD_BOTH_ZERO" />
+        <org.eventb.core.guard name="i54" org.eventb.core.label="grd37" org.eventb.core.predicate="refHdd = 0 ∧ curHdd &gt; 0 ⇒ classification = HDD_STARTED" />
+        <org.eventb.core.guard name="i55" org.eventb.core.label="grd38" org.eventb.core.predicate="refHdd &gt; 0 ∧ 10 ∗ k ∗ curHdd &gt; 11 ∗ refHdd ⇒ classification = HDD_INCREASED" />
+        <org.eventb.core.guard name="i56" org.eventb.core.label="grd39" org.eventb.core.predicate="refHdd &gt; 0 ∧ 10 ∗ k ∗ curHdd &lt; 9 ∗ refHdd ⇒ classification = HDD_DECREASED" />
+        <org.eventb.core.guard name="i57" org.eventb.core.label="grd40" org.eventb.core.predicate="refHdd &gt; 0 ∧ 9 ∗ refHdd ≤ 10 ∗ k ∗ curHdd ∧ 10 ∗ k ∗ curHdd ≤ 11 ∗ refHdd ⇒ classification = HDD_SIMILAR" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i64" org.eventb.core.label="ReadCombinedSavings" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="req" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="refs" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="k" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="order" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="emissions" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="monthlyTotals" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i12" org.eventb.core.identifier="refTotal" />
+        <org.eventb.core.parameter name="i13" org.eventb.core.identifier="currentTotal" />
+        <org.eventb.core.parameter name="i14" org.eventb.core.identifier="combinedNumerator" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grd2" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grd3" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grd4" org.eventb.core.predicate="m ∈ 1‥(currentMonth − 1)" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grd5" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grd6" org.eventb.core.predicate="req ⊆ RESOURCE" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grd7" org.eventb.core.predicate="(h ↦ m) ∈ monthlyProfiles∼[GAS_PROFILE] ⇒ req = RESOURCE" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grd8" org.eventb.core.predicate="¬((h ↦ m) ∈ monthlyProfiles∼[GAS_PROFILE]) ⇒ req = {ELECTRICITY,WATER}" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grd9" org.eventb.core.predicate="({h ↦ m} × req) ⊆ dom(consumption)" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grd10" org.eventb.core.predicate="refs ⊆ 1‥(m − 1)" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grd11" org.eventb.core.predicate="finite(refs)" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grd12" org.eventb.core.predicate="k ∈ 1‥3" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grd13" org.eventb.core.predicate="k = card(refs)" />
+        <org.eventb.core.guard name="i28" org.eventb.core.label="grd14" org.eventb.core.predicate="∀r · r ∈ req ⇒ (∃valid,comparable · (valid = {j · j ∈ 1‥(m − 1) ∧ ((h ↦ j) ↦ r) ∈ dom(consumption) ∣ j}) ∧ (comparable = {j · j ∈ valid ∧ (∃pp,s · (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ GAS_CONTEXT ∧ pp ↦ s ∈ GAS_CONTEXT) ∣ j}) ∧ (refs ⊆ valid) ∧ (refs ≠ ∅) ∧ (finite(refs)) ∧ (k ∈ 1‥3) ∧ (k = card(refs)) ∧ (r ≠ NATURAL_GAS ⇒ (∀i,j · i ∈ refs ∧ j ∈ valid ∖ refs ⇒ i &gt; j)) ∧ (r ≠ NATURAL_GAS ∧ k &lt; 3 ⇒ refs = valid) ∧ (r = NATURAL_GAS ⇒ (k = 1 ∧ refs ⊆ comparable)) ∧ (r = NATURAL_GAS ∧ m − 12 ∈ comparable ⇒ refs = {m − 12}) ∧ (r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∈ comparable ⇒ refs = {m − 1}) ∧ (r = NATURAL_GAS ∧ m − 12 ∉ comparable ∧ m − 1 ∉ comparable ⇒ (∀i,j · i ∈ refs ∧ j ∈ comparable ⇒ i ≥ j)))" />
+        <org.eventb.core.guard name="i29" org.eventb.core.label="grd15" org.eventb.core.predicate="∀j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ SAVING_CONTEXT ⇒ pp ↦ s ∈ SAVING_CONTEXT" />
+        <org.eventb.core.guard name="i30" org.eventb.core.label="grd16" org.eventb.core.predicate="order ∈ (1‥k) ⤖ refs" />
+        <org.eventb.core.guard name="i31" org.eventb.core.label="grd17" org.eventb.core.predicate="emissions ∈ ((refs ∪ {m}) × req) → ℕ" />
+        <org.eventb.core.guard name="i32" org.eventb.core.label="grd18" org.eventb.core.predicate="∀j,r,q,f,v · j ∈ refs ∪ {m} ∧ r ∈ req ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ ((h ↦ j) ↦ r) ↦ f ∈ recordFactors ∧ (j ↦ r) ↦ v ∈ emissions ⇒ v = q ∗ f" />
+        <org.eventb.core.guard name="i33" org.eventb.core.label="grd19" org.eventb.core.predicate="monthlyTotals ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i34" org.eventb.core.label="grd20" org.eventb.core.predicate="∀j,e,w,t · j ∈ refs ∪ {m} ∧ (j ↦ ELECTRICITY) ↦ e ∈ emissions ∧ (j ↦ WATER) ↦ w ∈ emissions ∧ j ↦ t ∈ monthlyTotals ∧ NATURAL_GAS ∉ req ⇒ t = e + w" />
+        <org.eventb.core.guard name="i35" org.eventb.core.label="grd21" org.eventb.core.predicate="∀j,e,w,g,t · j ∈ refs ∪ {m} ∧ (j ↦ ELECTRICITY) ↦ e ∈ emissions ∧ (j ↦ WATER) ↦ w ∈ emissions ∧ (j ↦ NATURAL_GAS) ↦ g ∈ emissions ∧ j ↦ t ∈ monthlyTotals ⇒ t = e + w + g" />
+        <org.eventb.core.guard name="i36" org.eventb.core.label="grd22" org.eventb.core.predicate="prefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i37" org.eventb.core.label="grd23" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i38" org.eventb.core.label="grd24" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ monthlyTotals ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i39" org.eventb.core.label="grd25" org.eventb.core.predicate="k ↦ refTotal ∈ prefix" />
+        <org.eventb.core.guard name="i40" org.eventb.core.label="grd26" org.eventb.core.predicate="m ↦ currentTotal ∈ monthlyTotals" />
+        <org.eventb.core.guard name="i41" org.eventb.core.label="grd27" org.eventb.core.predicate="combinedNumerator = refTotal − k ∗ currentTotal" />
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

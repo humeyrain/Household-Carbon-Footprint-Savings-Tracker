@@ -1,0 +1,8 @@
+# Erzurum meteorological and comparison implementation — December 2026
+- Fixed reference: ERZURUM_CENTER, latitude 39.90, longitude 41.27, Europe/Istanbul.
+- Historical provider: https://open-meteo.com/en/docs/historical-weather-api (ERA5 hourly-derived daily values). A conservative five-day publication delay is used; partial calendar months remain incomplete. No forecast is promoted to history.
+- Forecast provider: https://open-meteo.com/en/docs (three local days, 72 hourly records and optional current conditions). Cache expires after three hours; expired forecasts never returned as current data. Hour timestamps denote local Istanbul time; when using precipitation/rain/snow hours, sums refer to the preceding hour.
+- Units and date arrays are validated; missing metrics are null, coverage is per metric. Complete historical month data are retained in PostgreSQL. Provider failures return cached data or UNAVAILABLE/EXPIRED. No automatic external requests are triggered by ordinary reports or comparisons; the frontend should request monthly weather for the periods it needs before refreshing comparison views.
+- Historical comparisons use previous three valid per-person electricity/water periods, and same-month previous-year, previous month or separately identified recent comparable gas periods. Open monthly totals are not compared. Missing weather never implies zero HDD; period lengths are normalized for HDD comparisons.
+- Forecast data is not evidence of observed historical weather. A later decision engine must use future hourly intervals, not elapsed hours or only daily totals, for time-specific recommendations.
+- No claim of exact address-level meteorological measurements. Recommendation and savings algorithms remain subsequent implementation work.

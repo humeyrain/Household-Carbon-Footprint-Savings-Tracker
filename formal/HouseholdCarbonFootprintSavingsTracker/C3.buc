@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd" version="3">
+    <org.eventb.core.extendsContext name="i1" org.eventb.core.target="C2" />
+    <org.eventb.core.carrierSet name="i2" org.eventb.core.identifier="FORECAST_SIGNAL" />
+    <org.eventb.core.carrierSet name="i3" org.eventb.core.identifier="HDD_CLASS" />
+    <org.eventb.core.constant name="i4" org.eventb.core.identifier="DAY_SCALE" />
+    <org.eventb.core.constant name="i5" org.eventb.core.identifier="MONTH_LENGTH" />
+    <org.eventb.core.constant name="i6" org.eventb.core.identifier="MEMBERS" />
+    <org.eventb.core.constant name="i7" org.eventb.core.identifier="GAS_CONTEXT" />
+    <org.eventb.core.constant name="i8" org.eventb.core.identifier="SAVING_CONTEXT" />
+    <org.eventb.core.constant name="i9" org.eventb.core.identifier="GARDEN_PROFILE" />
+    <org.eventb.core.constant name="i10" org.eventb.core.identifier="AC_PROFILE" />
+    <org.eventb.core.constant name="i11" org.eventb.core.identifier="MEMBER_SCALE" />
+    <org.eventb.core.constant name="i12" org.eventb.core.identifier="FROST_SIGNAL" />
+    <org.eventb.core.constant name="i13" org.eventb.core.identifier="SNOW_SIGNAL" />
+    <org.eventb.core.constant name="i14" org.eventb.core.identifier="COLD_SIGNAL" />
+    <org.eventb.core.constant name="i15" org.eventb.core.identifier="RAIN_SIGNAL" />
+    <org.eventb.core.constant name="i16" org.eventb.core.identifier="HOT_DRY_SIGNAL" />
+    <org.eventb.core.constant name="i17" org.eventb.core.identifier="HOT_SIGNAL" />
+    <org.eventb.core.constant name="i18" org.eventb.core.identifier="WIND_SIGNAL" />
+    <org.eventb.core.constant name="i19" org.eventb.core.identifier="HDD_INCREASED" />
+    <org.eventb.core.constant name="i20" org.eventb.core.identifier="HDD_DECREASED" />
+    <org.eventb.core.constant name="i21" org.eventb.core.identifier="HDD_SIMILAR" />
+    <org.eventb.core.constant name="i22" org.eventb.core.identifier="HDD_BOTH_ZERO" />
+    <org.eventb.core.constant name="i23" org.eventb.core.identifier="HDD_STARTED" />
+    <org.eventb.core.axiom name="i24" org.eventb.core.label="axm12" org.eventb.core.predicate="MONTH_LENGTH ∈ ℕ1 → (28‥31)" />
+    <org.eventb.core.axiom name="i25" org.eventb.core.label="axm13" org.eventb.core.predicate="MEMBER_SCALE = 2329089562800" />
+    <org.eventb.core.axiom name="i26" org.eventb.core.label="axm14" org.eventb.core.predicate="MEMBERS ∈ PROFILE → (1‥30)" />
+    <org.eventb.core.axiom name="i27" org.eventb.core.label="axm15" org.eventb.core.predicate="MEMBERS = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∣ (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ↦ n}" />
+    <org.eventb.core.axiom name="i28" org.eventb.core.label="axm16" org.eventb.core.predicate="GAS_CONTEXT ∈ PROFILE → (BOOL × (HEATING × BOOL))" />
+    <org.eventb.core.axiom name="i29" org.eventb.core.label="axm17" org.eventb.core.predicate="GAS_CONTEXT = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∣ (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ↦ (g ↦ (t ↦ b))}" />
+    <org.eventb.core.axiom name="i30" org.eventb.core.label="axm18" org.eventb.core.predicate="SAVING_CONTEXT ∈ PROFILE → ((1‥30) × (BOOL × (BOOL × (BOOL × BOOL))))" />
+    <org.eventb.core.axiom name="i31" org.eventb.core.label="axm19" org.eventb.core.predicate="SAVING_CONTEXT = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∣ (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ↦ (n ↦ (g ↦ (e ↦ (a ↦ d))))}" />
+    <org.eventb.core.axiom name="i32" org.eventb.core.label="axm20" org.eventb.core.predicate="GARDEN_PROFILE = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∧ d = TRUE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" />
+    <org.eventb.core.axiom name="i33" org.eventb.core.label="axm21" org.eventb.core.predicate="AC_PROFILE = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∧ a = TRUE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" />
+    <org.eventb.core.axiom name="i34" org.eventb.core.label="axm22" org.eventb.core.predicate="partition(FORECAST_SIGNAL, {FROST_SIGNAL}, {SNOW_SIGNAL}, {COLD_SIGNAL}, {RAIN_SIGNAL}, {HOT_DRY_SIGNAL}, {HOT_SIGNAL}, {WIND_SIGNAL})" />
+    <org.eventb.core.axiom name="i35" org.eventb.core.label="axm23" org.eventb.core.predicate="partition(HDD_CLASS, {HDD_INCREASED}, {HDD_DECREASED}, {HDD_SIMILAR}, {HDD_BOTH_ZERO}, {HDD_STARTED})" />
+    <org.eventb.core.axiom name="i36" org.eventb.core.label="axm24" org.eventb.core.predicate="DAY_SCALE = 377580" />
+</org.eventb.core.contextFile>

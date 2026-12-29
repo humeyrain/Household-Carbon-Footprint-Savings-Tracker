@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="i1" org.eventb.core.target="M4" />
+    <org.eventb.core.seesContext name="i2" org.eventb.core.target="C5" />
+    <org.eventb.core.variable name="i3" org.eventb.core.identifier="users" />
+    <org.eventb.core.variable name="i4" org.eventb.core.identifier="households" />
+    <org.eventb.core.variable name="i5" org.eventb.core.identifier="owner" />
+    <org.eventb.core.variable name="i6" org.eventb.core.identifier="loggedIn" />
+    <org.eventb.core.variable name="i7" org.eventb.core.identifier="profiles" />
+    <org.eventb.core.variable name="i8" org.eventb.core.identifier="monthlyProfiles" />
+    <org.eventb.core.variable name="i9" org.eventb.core.identifier="confirmedMonths" />
+    <org.eventb.core.variable name="i10" org.eventb.core.identifier="consumption" />
+    <org.eventb.core.variable name="i11" org.eventb.core.identifier="currentMonth" />
+    <org.eventb.core.variable name="i12" org.eventb.core.identifier="recordFactors" />
+    <org.eventb.core.variable name="i13" org.eventb.core.identifier="goals" />
+    <org.eventb.core.variable name="i14" org.eventb.core.identifier="observedTemperature" />
+    <org.eventb.core.variable name="i15" org.eventb.core.identifier="dailyHdd" />
+    <org.eventb.core.variable name="i16" org.eventb.core.identifier="clock" />
+    <org.eventb.core.variable name="i17" org.eventb.core.identifier="forecastExpiry" />
+    <org.eventb.core.variable name="i18" org.eventb.core.identifier="forecastEvidence" />
+    <org.eventb.core.variable name="i19" org.eventb.core.identifier="emails" />
+    <org.eventb.core.variable name="i20" org.eventb.core.identifier="passwordHashes" />
+    <org.eventb.core.variable name="i21" org.eventb.core.identifier="sessions" />
+    <org.eventb.core.variable name="i22" org.eventb.core.identifier="sessionExpires" />
+    <org.eventb.core.variable name="i23" org.eventb.core.identifier="issuedSessions" />
+    <org.eventb.core.variable name="i24" org.eventb.core.identifier="dailyMetrics" />
+    <org.eventb.core.invariant name="i25" org.eventb.core.label="inv32" org.eventb.core.predicate="dailyMetrics ∈ ((ℕ1 × (1‥31)) × WEATHER_METRIC) ⇸ ℤ" />
+    <org.eventb.core.invariant name="i26" org.eventb.core.label="inv33" org.eventb.core.predicate="∀m,d,r · (m ↦ d) ↦ r ∈ dom(dailyMetrics) ⇒ (m ∈ 1‥currentMonth ∧ (∃n · m ↦ n ∈ MONTH_LENGTH ∧ d ∈ 1‥n))" />
+    <org.eventb.core.invariant name="i27" org.eventb.core.label="inv34" org.eventb.core.predicate="∀k,r,x,values · (k ↦ r) ↦ x ∈ dailyMetrics ∧ r ↦ values ∈ METRIC_RANGE ⇒ x ∈ values" />
+    <org.eventb.core.invariant name="i28" org.eventb.core.label="inv35" org.eventb.core.predicate="∀k,lo,hi · (k ↦ TEMP_MIN) ↦ lo ∈ dailyMetrics ∧ (k ↦ TEMP_MAX) ↦ hi ∈ dailyMetrics ⇒ lo ≤ hi" />
+    <org.eventb.core.invariant name="i29" org.eventb.core.label="inv36" org.eventb.core.predicate="∀k,t,lo · k ↦ t ∈ observedTemperature ∧ (k ↦ TEMP_MIN) ↦ lo ∈ dailyMetrics ⇒ lo ≤ 10 ∗ t" />
+    <org.eventb.core.invariant name="i30" org.eventb.core.label="inv37" org.eventb.core.predicate="∀k,t,hi · k ↦ t ∈ observedTemperature ∧ (k ↦ TEMP_MAX) ↦ hi ∈ dailyMetrics ⇒ 10 ∗ t ≤ hi" />
+    <org.eventb.core.event name="i31" org.eventb.core.label="INITIALISATION" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.action name="i1" org.eventb.core.label="act22" org.eventb.core.assignment="dailyMetrics ≔ ∅" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i32" org.eventb.core.label="RegisterUser" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RegisterUser" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i33" org.eventb.core.label="Login" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Login" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i34" org.eventb.core.label="Logout" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Logout" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i35" org.eventb.core.label="DeleteAccount" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteAccount" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i36" org.eventb.core.label="SaveHouseholdProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveHouseholdProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i37" org.eventb.core.label="SaveMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveMonthlyProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i38" org.eventb.core.label="SaveFutureMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveFutureMonthlyProfile" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i39" org.eventb.core.label="AddConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AddConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i40" org.eventb.core.label="UpdateConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="UpdateConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i41" org.eventb.core.label="DeleteConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteConsumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i42" org.eventb.core.label="AdvanceMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AdvanceMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i43" org.eventb.core.label="SaveGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveGoal" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i44" org.eventb.core.label="ReadResourceEmission" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadResourceEmission" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i45" org.eventb.core.label="ReadMissingContext" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadMissingContext" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i46" org.eventb.core.label="ReadIncompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadIncompleteMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i47" org.eventb.core.label="ReadCompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCompleteMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i48" org.eventb.core.label="ReadNoGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoGoal" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i49" org.eventb.core.label="ReadGoalPending" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalPending" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i50" org.eventb.core.label="ReadGoalMet" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalMet" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i51" org.eventb.core.label="ReadGoalExceeded" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalExceeded" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i52" org.eventb.core.label="RecordObservedDay" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RecordObservedDay" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="measurements" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="measurements ∈ WEATHER_METRIC ⇸ ℤ" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="∀r,x,values · r ↦ x ∈ measurements ∧ r ↦ values ∈ METRIC_RANGE ⇒ x ∈ values" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="∀lo,hi · TEMP_MIN ↦ lo ∈ measurements ∧ TEMP_MAX ↦ hi ∈ measurements ⇒ lo ≤ hi" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀lo · TEMP_MIN ↦ lo ∈ measurements ⇒ lo ≤ 10 ∗ t" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀hi · TEMP_MAX ↦ hi ∈ measurements ⇒ 10 ∗ t ≤ hi" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act3" org.eventb.core.assignment="dailyMetrics ≔ ((({m ↦ d} × WEATHER_METRIC) ⩤ dailyMetrics) ∪ {r,x · r ↦ x ∈ measurements ∣ ((m ↦ d) ↦ r) ↦ x})" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i53" org.eventb.core.label="RemoveObservedDay" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RemoveObservedDay" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="measurements" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="d ∈ 1‥MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="measurements ∈ WEATHER_METRIC ⇸ ℤ" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀r,x,values · r ↦ x ∈ measurements ∧ r ↦ values ∈ METRIC_RANGE ⇒ x ∈ values" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀lo,hi · TEMP_MIN ↦ lo ∈ measurements ∧ TEMP_MAX ↦ hi ∈ measurements ⇒ lo ≤ hi" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act3" org.eventb.core.assignment="dailyMetrics ≔ ((({m ↦ d} × WEATHER_METRIC) ⩤ dailyMetrics) ∪ {r,x · r ↦ x ∈ measurements ∣ ((m ↦ d) ↦ r) ↦ x})" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i54" org.eventb.core.label="ReadMissingHDD" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadMissingHDD" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i55" org.eventb.core.label="ReadCompleteHDD" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCompleteHDD" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i56" org.eventb.core.label="AdvanceClock" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AdvanceClock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i57" org.eventb.core.label="PublishForecast" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="PublishForecast" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="support" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="dryEvidence" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="support ∈ facts → ℤ" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="∀signal,cutoff,v · (signal ↦ cutoff) ↦ v ∈ support ⇒ cutoff ≥ clock" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="∀cutoff,v · (FROST_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v &lt; 0" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀cutoff,v · (SNOW_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≥ 5000" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀cutoff,v · (COLD_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≤ 15000" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="∀cutoff,v · (RAIN_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≥ 1000" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="∀cutoff,v · (HOT_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≥ 30000" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="∀cutoff,v · (HOT_DRY_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≥ 30000" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="∀cutoff,v · (WIND_SIGNAL ↦ cutoff) ↦ v ∈ support ⇒ v ≥ 40000" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="dryEvidence ∈ ({HOT_DRY_SIGNAL} ◁ facts) → ((1‥3) → (0‥999))" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i58" org.eventb.core.label="InvalidateForecast" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="InvalidateForecast" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i59" org.eventb.core.label="ReadForecastUnavailable" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadForecastUnavailable" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i60" org.eventb.core.label="ReadForecastAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadForecastAdvice" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i61" org.eventb.core.label="ReadComparison" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i62" org.eventb.core.label="ReadNoComparableHistory" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoComparableHistory" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i63" org.eventb.core.label="ReadHouseholdSavings" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHouseholdSavings" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i64" org.eventb.core.label="ReadHighIncreaseAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHighIncreaseAdvice" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i65" org.eventb.core.label="ReadHDDUnavailable" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDUnavailable" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i66" org.eventb.core.label="ReadHDDComparison" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDComparison" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i67" org.eventb.core.label="ReadCombinedSavings" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCombinedSavings" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i68" org.eventb.core.label="LoginAdditionalSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="LoginAdditionalSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i69" org.eventb.core.label="LogoutAdditionalSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="LogoutAdditionalSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i70" org.eventb.core.label="ExpireLastSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ExpireLastSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i71" org.eventb.core.label="ExpireAdditionalSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ExpireAdditionalSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i72" org.eventb.core.label="RenewSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RenewSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i73" org.eventb.core.label="RotateSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RotateSession" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i74" org.eventb.core.label="ReadAccount" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadAccount" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i75" org.eventb.core.label="SaveMetricsWithoutMean" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="d" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="measurements" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="d ∈ 1‥MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="m ↦ d ∉ dom(observedTemperature)" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="measurements ∈ WEATHER_METRIC ⇸ ℤ" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀r,x,values · r ↦ x ∈ measurements ∧ r ↦ values ∈ METRIC_RANGE ⇒ x ∈ values" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="∀lo,hi · TEMP_MIN ↦ lo ∈ measurements ∧ TEMP_MAX ↦ hi ∈ measurements ⇒ lo ≤ hi" />
+        <org.eventb.core.action name="i10" org.eventb.core.label="act1" org.eventb.core.assignment="dailyMetrics ≔ ((({m ↦ d} × WEATHER_METRIC) ⩤ dailyMetrics) ∪ {r,x · r ↦ x ∈ measurements ∣ ((m ↦ d) ↦ r) ↦ x})" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i76" org.eventb.core.label="ReadHouseholdProfile" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="h ↦ p ∈ profiles" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i77" org.eventb.core.label="ReadMonthlyProfile" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="(h ↦ m) ↦ p ∈ monthlyProfiles" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i78" org.eventb.core.label="ReadConsumptionHistory" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="width" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="first" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="months" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="contexts" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="records" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="width ∈ {6,12}" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="first ∈ 1‥m" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="first ≥ m − width + 1" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="first = 1 ∨ first = m − width + 1" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="months = first‥m" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="contexts = ({h} × months) ◁ monthlyProfiles" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="records = (({h} × months) × RESOURCE) ◁ consumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i79" org.eventb.core.label="ReadMissingWeatherMetric" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="r ∈ WEATHER_METRIC" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="¬(({m} × (1‥n)) × {r} ⊆ dom(dailyMetrics))" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i80" org.eventb.core.label="ReadWeatherMetricSummary" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="total" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="low" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="high" />
+        <org.eventb.core.parameter name="i9" org.eventb.core.identifier="values" />
+        <org.eventb.core.parameter name="i10" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i11" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="r ∈ WEATHER_METRIC" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="({m} × (1‥n)) × {r} ⊆ dom(dailyMetrics)" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="prefix ∈ (0‥n) → ℤ" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="∀i,v,x,y · i ∈ 1‥n ∧ ((m ↦ i) ↦ r) ↦ v ∈ dailyMetrics ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="n ↦ total ∈ prefix" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="values = {v · (∃i · i ∈ 1‥n ∧ ((m ↦ i) ↦ r) ↦ v ∈ dailyMetrics) ∣ v}" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="low ∈ values" />
+        <org.eventb.core.guard name="i26" org.eventb.core.label="grdM5_15" org.eventb.core.predicate="high ∈ values" />
+        <org.eventb.core.guard name="i27" org.eventb.core.label="grdM5_16" org.eventb.core.predicate="∀v · v ∈ values ⇒ low ≤ v ∧ v ≤ high" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i81" org.eventb.core.label="ReadMeanTemperature" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="prefix" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sumTemp" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="{m} × (1‥n) ⊆ dom(observedTemperature)" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="prefix ∈ (0‥n) → ℤ" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="0 ↦ 0 ∈ prefix" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="∀i,v,x,y · i ∈ 1‥n ∧ (m ↦ i) ↦ v ∈ observedTemperature ∧ (i − 1) ↦ x ∈ prefix ∧ i ↦ y ∈ prefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="n ↦ sumTemp ∈ prefix" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i82" org.eventb.core.label="ReadWeatherDayCount" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="days" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="count" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="n = MONTH_LENGTH(m)" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="r ∈ {TEMP_MIN,TEMP_MAX,PRECIPITATION,SNOWFALL}" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="({m} × (1‥n)) × {r} ⊆ dom(dailyMetrics)" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="days ⊆ 1‥n" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="finite(days)" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="r = TEMP_MIN ⇒ days = {i · i ∈ 1‥n ∧ (∃v · ((m ↦ i) ↦ TEMP_MIN) ↦ v ∈ dailyMetrics ∧ v &lt; 0) ∣ i}" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="r = SNOWFALL ⇒ days = {i · i ∈ 1‥n ∧ (∃v · ((m ↦ i) ↦ SNOWFALL) ↦ v ∈ dailyMetrics ∧ v &gt; 0) ∣ i}" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="r = TEMP_MAX ⇒ days = {i · i ∈ 1‥n ∧ (∃v · ((m ↦ i) ↦ TEMP_MAX) ↦ v ∈ dailyMetrics ∧ v ≥ 30000) ∣ i}" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="r = PRECIPITATION ⇒ days = {i · i ∈ 1‥n ∧ (∃v · ((m ↦ i) ↦ PRECIPITATION) ↦ v ∈ dailyMetrics ∧ v &lt; 1000) ∣ i}" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grdM5_15" org.eventb.core.predicate="count = card(days)" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i83" org.eventb.core.label="ReadAdviceMissingContext" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="h ↦ m ∉ dom(monthlyProfiles)" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="rule = CMP_04" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i84" org.eventb.core.label="ReadAdviceGasNotApplicable" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="h ↦ m ∈ dom(monthlyProfiles)" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="h ↦ m ∉ monthlyProfiles∼[GAS_PROFILE]" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="rule = NG_10" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i85" org.eventb.core.label="ReadAdviceMissingResource" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="h ↦ m ∈ dom(monthlyProfiles)" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="r = NATURAL_GAS ⇒ h ↦ m ∈ monthlyProfiles∼[GAS_PROFILE]" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="((h ↦ m) ↦ r) ∉ dom(consumption)" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="r = NATURAL_GAS ⇒ rule = NG_11" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="r = ELECTRICITY ⇒ rule = EL_07" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="r = WATER ⇒ rule = WT_06" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i86" org.eventb.core.label="ReadAdviceOpenPeriod" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="h" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="m ≥ currentMonth" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="rule = CMP_02" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i87" org.eventb.core.label="ReadAdviceNoHistory" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoComparableHistory" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = NATURAL_GAS ∧ valid = ∅ ⇒ rule = NG_07" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="r = NATURAL_GAS ∧ valid ≠ ∅ ⇒ rule = NG_09" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="r = ELECTRICITY ⇒ rule = EL_06" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="r = WATER ⇒ rule = WT_04" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i88" org.eventb.core.label="ReadElectricWaterAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="pRule" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="contextChanged" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r ∈ {ELECTRICITY,WATER}" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="contextChanged ∈ BOOL" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="contextChanged = TRUE ⇔ (∃j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ EQUIPMENT_CONTEXT ∧ pp ↦ s ∉ EQUIPMENT_CONTEXT)" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="r = ELECTRICITY ∧ highIncrease = TRUE ⇒ pRule = EL_04" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="r = ELECTRICITY ∧ highIncrease = FALSE ∧ deltaNumerator &lt; 0 ⇒ pRule = EL_05" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="r = ELECTRICITY ∧ highIncrease = FALSE ∧ deltaNumerator ≥ 0 ∧ percentDefined = FALSE ⇒ pRule = CMP_01" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="r = ELECTRICITY ∧ highIncrease = FALSE ∧ deltaNumerator ≥ 0 ∧ percentDefined = TRUE ⇒ pRule = EL_08" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="r = WATER ∧ highIncrease = TRUE ⇒ pRule = WT_02" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="r = WATER ∧ highIncrease = FALSE ∧ deltaNumerator &lt; 0 ⇒ pRule = WT_03" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="r = WATER ∧ highIncrease = FALSE ∧ deltaNumerator ≥ 0 ∧ percentDefined = FALSE ⇒ pRule = CMP_01" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="r = WATER ∧ highIncrease = FALSE ∧ deltaNumerator ≥ 0 ∧ percentDefined = TRUE ⇒ pRule = WT_07" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i89" org.eventb.core.label="ReadNonHeatingGasAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = NATURAL_GAS" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="p ∉ HEATS_WITH_GAS" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="rule = NG_06" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i90" org.eventb.core.label="ReadGasWeatherAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="qc" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="qr" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = NATURAL_GAS" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="p ∈ HEATS_WITH_GAS" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="k = 1" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="((h ↦ m) ↦ r) ↦ qc ∈ consumption" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∃j · j ∈ refs ∧ ((h ↦ j) ↦ r) ↦ qr ∈ consumption" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="classification = HDD_STARTED ∧ qc &gt; qr ⇒ rule = NG_05" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr ∧ classification = HDD_INCREASED ⇒ rule = NG_01" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr ∧ classification = HDD_SIMILAR ⇒ rule = NG_02" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr ∧ classification = HDD_DECREASED ⇒ rule = NG_03" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr ∧ classification = HDD_BOTH_ZERO ⇒ rule = NG_13" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr ∧ classification = HDD_STARTED ⇒ rule = NG_GENERAL" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ ¬(qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr) ∧ qc &lt; qr ∧ classification = HDD_INCREASED ⇒ rule = NG_04" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ ¬(qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr) ∧ ¬(qc &lt; qr ∧ classification = HDD_INCREASED) ∧ qr = 0 ⇒ rule = CMP_01" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="¬(classification = HDD_STARTED ∧ qc &gt; qr) ∧ ¬(qr &gt; 0 ∧ 5 ∗ qc &gt; 6 ∗ qr) ∧ ¬(qc &lt; qr ∧ classification = HDD_INCREASED) ∧ qr &gt; 0 ⇒ rule = NG_12" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i91" org.eventb.core.label="ReadGasWeatherUnavailableAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDUnavailable" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = NATURAL_GAS" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="p ∈ HEATS_WITH_GAS" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="rule = NG_08" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i92" org.eventb.core.label="ReadElectricContextChangedAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = ELECTRICITY" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="∃j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ EQUIPMENT_CONTEXT ∧ pp ↦ s ∉ EQUIPMENT_CONTEXT" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="rule = EL_09" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i93" org.eventb.core.label="ReadWaterNoGardenAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.guard name="i3" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = WATER" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="p ∉ GARDEN_PROFILE" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="rule = WT_05" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i94" org.eventb.core.label="ReadElectricHeatingAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="metrics" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="referenceSum" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="currentValue" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="metricPrefix" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = ELECTRICITY" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="p ∈ ELECTRIC_HEATING_PROFILE" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="classification = HDD_INCREASED" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ EQUIPMENT_CONTEXT ⇒ pp ↦ s ∈ EQUIPMENT_CONTEXT" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="metrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="∀j,q,v · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ r = NATURAL_GAS ⇒ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="∀j,q,v,pp,n · j ∈ refs ∪ {m} ∧ ((h ↦ j) ↦ r) ↦ q ∈ consumption ∧ j ↦ v ∈ metrics ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ pp ↦ n ∈ MEMBERS ∧ r ≠ NATURAL_GAS ⇒ n ∗ v = q ∗ MEMBER_SCALE" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="metricPrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="0 ↦ 0 ∈ metricPrefix" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ metrics ∧ (i − 1) ↦ x ∈ metricPrefix ∧ i ↦ y ∈ metricPrefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="k ↦ referenceSum ∈ metricPrefix" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="m ↦ currentValue ∈ metrics" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="referenceSum &gt; 0" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="5 ∗ k ∗ currentValue &gt; 6 ∗ referenceSum" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_15" org.eventb.core.predicate="rule = EL_01" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i95" org.eventb.core.label="ReadElectricCoolingAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="weatherMetrics" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="weatherPrefix" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="weatherRef" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="weatherNow" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="hotDays" />
+        <org.eventb.core.parameter name="i8" org.eventb.core.identifier="hotCount" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = ELECTRICITY" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="highIncrease = TRUE" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="p ∈ AC_PROFILE" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ EQUIPMENT_CONTEXT ⇒ pp ↦ s ∈ EQUIPMENT_CONTEXT" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀j,n · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ⇒ ({j} × (1‥n)) × {TEMP_MAX} ⊆ dom(dailyMetrics)" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="weatherMetrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="hotDays ∈ (refs ∪ {m}) → ℙ(1‥31)" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="hotCount ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="∀j,n,ds,c · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ j ↦ ds ∈ hotDays ∧ j ↦ c ∈ hotCount ⇒ (ds = {i · i ∈ 1‥n ∧ (∃t · ((j ↦ i) ↦ TEMP_MAX) ↦ t ∈ dailyMetrics ∧ t ≥ 30000) ∣ i} ∧ finite(ds) ∧ c = card(ds))" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="∀j,n,v,c · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ j ↦ v ∈ weatherMetrics ∧ j ↦ c ∈ hotCount ⇒ n ∗ v = DAY_SCALE ∗ c" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="weatherPrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="0 ↦ 0 ∈ weatherPrefix" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ weatherMetrics ∧ (i − 1) ↦ x ∈ weatherPrefix ∧ i ↦ y ∈ weatherPrefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="k ↦ weatherRef ∈ weatherPrefix" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grdM5_15" org.eventb.core.predicate="m ↦ weatherNow ∈ weatherMetrics" />
+        <org.eventb.core.guard name="i24" org.eventb.core.label="grdM5_16" org.eventb.core.predicate="k ∗ weatherNow &gt; weatherRef" />
+        <org.eventb.core.guard name="i25" org.eventb.core.label="grdM5_17" org.eventb.core.predicate="rule = EL_02" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i96" org.eventb.core.label="ReadElectricDaylightAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="daySums" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="weatherMetrics" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="weatherPrefix" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="weatherRef" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="weatherNow" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = ELECTRICITY" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="highIncrease = TRUE" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="∀j,n · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ⇒ ({j} × (1‥n)) × {DAYLIGHT} ⊆ dom(dailyMetrics)" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="daySums ∈ (refs ∪ {m}) → ((0‥31) → ℕ)" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="∀j,pf · j ∈ refs ∪ {m} ∧ j ↦ pf ∈ daySums ⇒ 0 ↦ 0 ∈ pf" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="∀j,n,i,pf,v,x,y · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ i ∈ 1‥n ∧ j ↦ pf ∈ daySums ∧ ((j ↦ i) ↦ DAYLIGHT) ↦ v ∈ dailyMetrics ∧ (i − 1) ↦ x ∈ pf ∧ i ↦ y ∈ pf ⇒ y = x + v" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="weatherMetrics ∈ (refs ∪ {m}) → ℕ" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="∀j,n,pf,v,x · j ∈ refs ∪ {m} ∧ j ↦ n ∈ MONTH_LENGTH ∧ j ↦ pf ∈ daySums ∧ n ↦ v ∈ pf ∧ j ↦ x ∈ weatherMetrics ⇒ n ∗ x = v ∗ DAY_SCALE" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="weatherPrefix ∈ (0‥k) → ℕ" />
+        <org.eventb.core.guard name="i17" org.eventb.core.label="grdM5_10" org.eventb.core.predicate="0 ↦ 0 ∈ weatherPrefix" />
+        <org.eventb.core.guard name="i18" org.eventb.core.label="grdM5_11" org.eventb.core.predicate="∀i,j,v,x,y · i ∈ 1‥k ∧ i ↦ j ∈ order ∧ j ↦ v ∈ weatherMetrics ∧ (i − 1) ↦ x ∈ weatherPrefix ∧ i ↦ y ∈ weatherPrefix ⇒ y = x + v" />
+        <org.eventb.core.guard name="i19" org.eventb.core.label="grdM5_12" org.eventb.core.predicate="k ↦ weatherRef ∈ weatherPrefix" />
+        <org.eventb.core.guard name="i20" org.eventb.core.label="grdM5_13" org.eventb.core.predicate="m ↦ weatherNow ∈ weatherMetrics" />
+        <org.eventb.core.guard name="i21" org.eventb.core.label="grdM5_14" org.eventb.core.predicate="weatherRef &gt; 0" />
+        <org.eventb.core.guard name="i22" org.eventb.core.label="grdM5_15" org.eventb.core.predicate="10 ∗ k ∗ weatherNow &lt; 9 ∗ weatherRef" />
+        <org.eventb.core.guard name="i23" org.eventb.core.label="grdM5_16" org.eventb.core.predicate="rule = EL_03" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i97" org.eventb.core.label="ReadWaterIrrigationAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="rule" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="n" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="start" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM5_1" org.eventb.core.predicate="r = WATER" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM5_2" org.eventb.core.predicate="highIncrease = TRUE" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM5_3" org.eventb.core.predicate="p ∈ GARDEN_PROFILE" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM5_4" org.eventb.core.predicate="∀j,pp,s · j ∈ refs ∧ (h ↦ j) ↦ pp ∈ monthlyProfiles ∧ p ↦ s ∈ EQUIPMENT_CONTEXT ⇒ pp ↦ s ∈ EQUIPMENT_CONTEXT" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM5_5" org.eventb.core.predicate="m ↦ n ∈ MONTH_LENGTH" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM5_6" org.eventb.core.predicate="start ∈ 1‥(n − 2)" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM5_7" org.eventb.core.predicate="∀i · i ∈ start‥(start + 2) ⇒ (∃rain · ((m ↦ i) ↦ PRECIPITATION) ↦ rain ∈ dailyMetrics ∧ rain &lt; 1000)" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM5_8" org.eventb.core.predicate="∃i,temp · i ∈ start‥(start + 2) ∧ ((m ↦ i) ↦ TEMP_MAX) ↦ temp ∈ dailyMetrics ∧ temp ≥ 30000" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM5_9" org.eventb.core.predicate="rule = WT_01" />
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>
