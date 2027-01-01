@@ -1,11 +1,11 @@
 .app {
   min-height: 100vh;
-  background: #f0f5f2;
-  color: #19372c;
+  background: #f8f3ec;
+  color: #281937;
 }
 
 .app-header {
-  background: #163c32;
+  background: #291939;
   color: white;
   padding: 24px;
 }
@@ -21,7 +21,7 @@
 }
 
 .app-header p {
-  color: #b8d7cb;
+  color: #ddcab2;
   margin: 0;
   font-size: 14px;
 }
@@ -36,7 +36,7 @@
   font-size: 12px;
   letter-spacing: 1.5px;
   font-weight: 700;
-  color: #527563;
+  color: #90378d;
 }
 
 .main-content h2 {
@@ -46,7 +46,7 @@
 }
 
 .description {
-  color: #62736b;
+  color: #9a3b97;
   margin-bottom: 30px;
 }
 
@@ -57,7 +57,7 @@
 
 .status-card {
   background: white;
-  border: 1px solid #d8e4dd;
+  border: 1px solid #eee1ce;
   border-radius: 14px;
   padding: 22px;
   display: flex;
@@ -72,7 +72,7 @@
 }
 
 .status-card p {
-  color: #62736b;
+  color: #9a3b97;
   margin: 0;
   font-size: 14px;
 }
@@ -86,8 +86,8 @@
 }
 
 .connected {
-  background: #e0f3e7;
-  color: #226a41;
+  background: #f4ebdf;
+  color: #462b61;
 }
 
 .disconnected {
@@ -101,8 +101,8 @@
 }
 
 .idle {
-  background: #edf0ee;
-  color: #59645e;
+  background: #f6f0e7;
+  color: #893486;
 }
 
 .check-button {
@@ -111,7 +111,7 @@
   padding: 16px;
   border: none;
   border-radius: 10px;
-  background: #226648;
+  background: #442a5e;
   color: white;
   font-size: 16px;
   font-weight: 600;
@@ -119,11 +119,11 @@
 }
 
 .check-button:hover {
-  background: #194e37;
+  background: #332047;
 }
 
 .check-button:focus-visible {
-  outline: 3px solid #529b78;
+  outline: 3px solid #ac41a8;
   outline-offset: 3px;
 }
 
@@ -136,12 +136,12 @@
   margin-top: 20px;
   padding: 16px;
   border-radius: 10px;
-  background: #dff4e6;
-  color: #226a41;
+  background: #f4ebdf;
+  color: #462b61;
 }
 
 footer {
-  color: #63736b;
+  color: #9b3b98;
   text-align: center;
   font-size: 13px;
   margin-top: 32px;
