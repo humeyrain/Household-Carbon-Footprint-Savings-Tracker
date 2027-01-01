@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd" version="3">
+    <org.eventb.core.extendsContext name="i1" org.eventb.core.target="C4" />
+    <org.eventb.core.carrierSet name="i2" org.eventb.core.identifier="WEATHER_METRIC" />
+    <org.eventb.core.carrierSet name="i3" org.eventb.core.identifier="ADVICE_RULE" />
+    <org.eventb.core.constant name="i4" org.eventb.core.identifier="TEMP_MIN" />
+    <org.eventb.core.constant name="i5" org.eventb.core.identifier="TEMP_MAX" />
+    <org.eventb.core.constant name="i6" org.eventb.core.identifier="PRECIPITATION" />
+    <org.eventb.core.constant name="i7" org.eventb.core.identifier="RAINFALL" />
+    <org.eventb.core.constant name="i8" org.eventb.core.identifier="SNOWFALL" />
+    <org.eventb.core.constant name="i9" org.eventb.core.identifier="WIND_MAX" />
+    <org.eventb.core.constant name="i10" org.eventb.core.identifier="DAYLIGHT" />
+    <org.eventb.core.constant name="i11" org.eventb.core.identifier="CMP_01" />
+    <org.eventb.core.constant name="i12" org.eventb.core.identifier="CMP_02" />
+    <org.eventb.core.constant name="i13" org.eventb.core.identifier="CMP_04" />
+    <org.eventb.core.constant name="i14" org.eventb.core.identifier="NG_01" />
+    <org.eventb.core.constant name="i15" org.eventb.core.identifier="NG_02" />
+    <org.eventb.core.constant name="i16" org.eventb.core.identifier="NG_03" />
+    <org.eventb.core.constant name="i17" org.eventb.core.identifier="NG_04" />
+    <org.eventb.core.constant name="i18" org.eventb.core.identifier="NG_05" />
+    <org.eventb.core.constant name="i19" org.eventb.core.identifier="NG_06" />
+    <org.eventb.core.constant name="i20" org.eventb.core.identifier="NG_07" />
+    <org.eventb.core.constant name="i21" org.eventb.core.identifier="NG_08" />
+    <org.eventb.core.constant name="i22" org.eventb.core.identifier="NG_09" />
+    <org.eventb.core.constant name="i23" org.eventb.core.identifier="NG_10" />
+    <org.eventb.core.constant name="i24" org.eventb.core.identifier="NG_11" />
+    <org.eventb.core.constant name="i25" org.eventb.core.identifier="NG_12" />
+    <org.eventb.core.constant name="i26" org.eventb.core.identifier="NG_13" />
+    <org.eventb.core.constant name="i27" org.eventb.core.identifier="NG_GENERAL" />
+    <org.eventb.core.constant name="i28" org.eventb.core.identifier="EL_01" />
+    <org.eventb.core.constant name="i29" org.eventb.core.identifier="EL_02" />
+    <org.eventb.core.constant name="i30" org.eventb.core.identifier="EL_03" />
+    <org.eventb.core.constant name="i31" org.eventb.core.identifier="EL_04" />
+    <org.eventb.core.constant name="i32" org.eventb.core.identifier="EL_05" />
+    <org.eventb.core.constant name="i33" org.eventb.core.identifier="EL_06" />
+    <org.eventb.core.constant name="i34" org.eventb.core.identifier="EL_07" />
+    <org.eventb.core.constant name="i35" org.eventb.core.identifier="EL_08" />
+    <org.eventb.core.constant name="i36" org.eventb.core.identifier="EL_09" />
+    <org.eventb.core.constant name="i37" org.eventb.core.identifier="WT_01" />
+    <org.eventb.core.constant name="i38" org.eventb.core.identifier="WT_02" />
+    <org.eventb.core.constant name="i39" org.eventb.core.identifier="WT_03" />
+    <org.eventb.core.constant name="i40" org.eventb.core.identifier="WT_04" />
+    <org.eventb.core.constant name="i41" org.eventb.core.identifier="WT_05" />
+    <org.eventb.core.constant name="i42" org.eventb.core.identifier="WT_06" />
+    <org.eventb.core.constant name="i43" org.eventb.core.identifier="WT_07" />
+    <org.eventb.core.constant name="i44" org.eventb.core.identifier="METRIC_RANGE" />
+    <org.eventb.core.constant name="i45" org.eventb.core.identifier="HEATS_WITH_GAS" />
+    <org.eventb.core.constant name="i46" org.eventb.core.identifier="ELECTRIC_HEATING_PROFILE" />
+    <org.eventb.core.constant name="i47" org.eventb.core.identifier="EQUIPMENT_CONTEXT" />
+    <org.eventb.core.axiom name="i48" org.eventb.core.label="axm33" org.eventb.core.predicate="partition(WEATHER_METRIC, {TEMP_MIN}, {TEMP_MAX}, {PRECIPITATION}, {RAINFALL}, {SNOWFALL}, {WIND_MAX}, {DAYLIGHT})" />
+    <org.eventb.core.axiom name="i49" org.eventb.core.label="axm34" org.eventb.core.predicate="partition(ADVICE_RULE, {CMP_01}, {CMP_02}, {CMP_04}, {NG_01}, {NG_02}, {NG_03}, {NG_04}, {NG_05}, {NG_06}, {NG_07}, {NG_08}, {NG_09}, {NG_10}, {NG_11}, {NG_12}, {NG_13}, {NG_GENERAL}, {EL_01}, {EL_02}, {EL_03}, {EL_04}, {EL_05}, {EL_06}, {EL_07}, {EL_08}, {EL_09}, {WT_01}, {WT_02}, {WT_03}, {WT_04}, {WT_05}, {WT_06}, {WT_07})" />
+    <org.eventb.core.axiom name="i50" org.eventb.core.label="axm35" org.eventb.core.predicate="METRIC_RANGE ∈ WEATHER_METRIC → ℙ(ℤ)" />
+    <org.eventb.core.axiom name="i51" org.eventb.core.label="axm36" org.eventb.core.predicate="METRIC_RANGE = {TEMP_MIN ↦ (−100000‥70000), TEMP_MAX ↦ (−100000‥70000), PRECIPITATION ↦ (0‥10000000), RAINFALL ↦ (0‥10000000), SNOWFALL ↦ (0‥10000000), WIND_MAX ↦ (0‥10000000), DAYLIGHT ↦ (0‥86400000)}" />
+    <org.eventb.core.axiom name="i52" org.eventb.core.label="axm37" org.eventb.core.predicate="HEATS_WITH_GAS = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∧ b = TRUE ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" />
+    <org.eventb.core.axiom name="i53" org.eventb.core.label="axm38" org.eventb.core.predicate="ELECTRIC_HEATING_PROFILE = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∧ (t = ELECTRIC ∨ e = TRUE) ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" />
+    <org.eventb.core.axiom name="i54" org.eventb.core.label="axm39" org.eventb.core.predicate="EQUIPMENT_CONTEXT ∈ PROFILE → (BOOL × (BOOL × BOOL))" />
+    <org.eventb.core.axiom name="i55" org.eventb.core.label="axm40" org.eventb.core.predicate="EQUIPMENT_CONTEXT = {n,g,t,b,e,a,d · (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ∈ PROFILE ∣ (n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))) ↦ (e ↦ (a ↦ d))}" />
+    <org.eventb.core.axiom name="i56" org.eventb.core.label="axm41" org.eventb.core.predicate="∀m,y,i,n · y ∈ ℕ1 ∧ i ∈ 1‥12 ∧ m = 12 ∗ (y − 1) + i ∧ m ↦ n ∈ MONTH_LENGTH ⇒ ((i ∈ {1,3,5,7,8,10,12} ⇒ n = 31) ∧ (i ∈ {4,6,9,11} ⇒ n = 30) ∧ (i = 2 ∧ ((∃q · q ∈ ℕ ∧ y = 400 ∗ q) ∨ ((∃q · q ∈ ℕ ∧ y = 4 ∗ q) ∧ ¬(∃q · q ∈ ℕ ∧ y = 100 ∗ q))) ⇒ n = 29) ∧ (i = 2 ∧ ¬((∃q · q ∈ ℕ ∧ y = 400 ∗ q) ∨ ((∃q · q ∈ ℕ ∧ y = 4 ∗ q) ∧ ¬(∃q · q ∈ ℕ ∧ y = 100 ∗ q))) ⇒ n = 28))" />
+</org.eventb.core.contextFile>

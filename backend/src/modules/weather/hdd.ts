@@ -2,9 +2,7 @@ import Decimal from "decimal.js";
 
 export const HDD_METHOD = "EUROSTAT_15_18";
 
-export function calculateDailyHdd(
-  meanTemperature: number | null
-): number | null {
+export function calculateDailyHdd(meanTemperature: number | null): number | null {
   if (meanTemperature === null) {
     return null;
   }
@@ -17,9 +15,7 @@ export function calculateDailyHdd(
     return 0;
   }
 
-  return new Decimal(18)
-    .minus(meanTemperature)
-    .toNumber();
+  return new Decimal(18).minus(meanTemperature).toNumber();
 }
 
 export interface MonthlyHddResult {
@@ -34,13 +30,9 @@ export interface MonthlyHddResult {
 
 export function calculateMonthlyHdd(
   temperatures: Array<number | null>,
-  expectedDays: number
+  expectedDays: number,
 ): MonthlyHddResult {
-  if (
-    !Number.isInteger(expectedDays) ||
-    expectedDays < 28 ||
-    expectedDays > 31
-  ) {
+  if (!Number.isInteger(expectedDays) || expectedDays < 28 || expectedDays > 31) {
     throw new Error("INVALID_MONTH_LENGTH");
   }
 
@@ -52,8 +44,7 @@ export function calculateMonthlyHdd(
   let validDays = 0;
 
   for (const temperature of temperatures) {
-    const hdd =
-      calculateDailyHdd(temperature);
+    const hdd = calculateDailyHdd(temperature);
 
     if (hdd === null) {
       continue;
@@ -63,15 +54,12 @@ export function calculateMonthlyHdd(
     validDays++;
   }
 
-  const isComplete =
-    validDays === expectedDays;
+  const isComplete = validDays === expectedDays;
 
   return {
-    totalHdd:
-      isComplete ? total.toNumber() : null,
+    totalHdd: isComplete ? total.toNumber() : null,
 
-    partialHdd:
-      validDays > 0 ? total.toNumber() : null,
+    partialHdd: validDays > 0 ? total.toNumber() : null,
 
     expectedDays,
     validDays,
