@@ -1,8 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
 import {
   calculateResourceEmission,
@@ -47,11 +43,9 @@ describe("Emission calculations", () => {
 
     expect(result.isComplete).toBe(true);
 
-    expect(formatEmission(result.totalKgCo2e))
-      .toBe("192.37");
+    expect(formatEmission(result.totalKgCo2e)).toBe("192.37");
 
-    expect(formatEmission(result.perPersonKgCo2e))
-      .toBe("48.09");
+    expect(formatEmission(result.perPersonKgCo2e)).toBe("48.09");
   });
 
   it("rejects negative consumption", () => {
@@ -60,7 +54,7 @@ describe("Emission calculations", () => {
         resourceType: "WATER",
         quantity: "-1",
         factor: "0.149",
-      })
+      }),
     ).toThrow("INVALID_QUANTITY");
   });
 
@@ -70,7 +64,7 @@ describe("Emission calculations", () => {
         resourceType: "WATER",
         quantity: "1.1234",
         factor: "0.149",
-      })
+      }),
     ).toThrow("INVALID_QUANTITY");
   });
 
@@ -102,8 +96,7 @@ describe("Emission calculations", () => {
     expect(result.totalKgCo2e).toBeNull();
     expect(result.perPersonKgCo2e).toBeNull();
 
-    expect(result.missingResources)
-      .toContain("WATER");
+    expect(result.missingResources).toContain("WATER");
   });
 
   it("rejects gas records for households without gas", () => {
@@ -119,7 +112,32 @@ describe("Emission calculations", () => {
             factor: "1.9356417234",
           },
         ],
-      })
+      }),
     ).toThrow("GAS_NOT_APPLICABLE");
+  });
+});
+
+describe("Input bounds and missing totals", () => {
+  const r = { resourceType: "ELECTRICITY" as const, quantity: "100", factor: "0.462" };
+  it.each(["0", "-1", "0.1234567890123", ""])("rejects invalid factor %s", (factor) => {
+    expect(() => calculateResourceEmission({ ...r, factor })).toThrow("INVALID_EMISSION_FACTOR");
+  });
+  it.each([0, 31, 1.5])("rejects household size %s", (members) => {
+    expect(() => calculateMonthlyFootprint({ members, hasGas: false, records: [] })).toThrow(
+      "INVALID_MEMBER_COUNT",
+    );
+  });
+  it("rejects duplicates and unavailable gas", () => {
+    expect(() => calculateMonthlyFootprint({ members: 1, hasGas: false, records: [r, r] })).toThrow(
+      "DUPLICATE_RESOURCE",
+    );
+    expect(() =>
+      calculateMonthlyFootprint({
+        members: 1,
+        hasGas: false,
+        records: [{ ...r, resourceType: "NATURAL_GAS" }],
+      }),
+    ).toThrow("GAS_NOT_APPLICABLE");
+    expect(formatEmission(null)).toBeNull();
   });
 });

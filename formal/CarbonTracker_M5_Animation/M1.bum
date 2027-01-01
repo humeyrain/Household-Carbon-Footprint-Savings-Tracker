@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="M0" />
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="C1" />
+    <org.eventb.core.variable name=")" org.eventb.core.identifier="users" />
+    <org.eventb.core.variable name="*" org.eventb.core.identifier="households" />
+    <org.eventb.core.variable name="+" org.eventb.core.identifier="owner" />
+    <org.eventb.core.variable name="," org.eventb.core.identifier="loggedIn" />
+    <org.eventb.core.event name="-" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="profiles ≔ ∅" org.eventb.core.label="act5" />
+        <org.eventb.core.action name="(" org.eventb.core.assignment="monthlyProfiles ≔ ∅" org.eventb.core.label="act6" />
+        <org.eventb.core.action name=")" org.eventb.core.assignment="confirmedMonths ≔ ∅" org.eventb.core.label="act7" />
+        <org.eventb.core.action name="*" org.eventb.core.assignment="consumption ≔ ∅" org.eventb.core.label="act8" />
+        <org.eventb.core.action name="+" org.eventb.core.assignment="currentMonth ≔ 1" org.eventb.core.label="act9" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="." org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="RegisterUser">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RegisterUser" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="/" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="Login">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="Login" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="0" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="Logout">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="Logout" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="1" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="DeleteAccount">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="DeleteAccount" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.action name="cascade5" org.eventb.core.label="act5" org.eventb.core.assignment="profiles ≔ {h} ⩤ profiles" />
+        <org.eventb.core.action name="cascade6" org.eventb.core.label="act6" org.eventb.core.assignment="monthlyProfiles ≔ ({h} × ℕ1) ⩤ monthlyProfiles" />
+        <org.eventb.core.action name="cascade7" org.eventb.core.label="act7" org.eventb.core.assignment="confirmedMonths ≔ confirmedMonths ∖ ({h} × ℕ1)" />
+        <org.eventb.core.action name="cascade8" org.eventb.core.label="act8" org.eventb.core.assignment="consumption ≔ (({h} × ℕ1) × RESOURCE) ⩤ consumption" />
+    </org.eventb.core.event>
+    <org.eventb.core.variable name="2" org.eventb.core.identifier="profiles" />
+    <org.eventb.core.variable name="3" org.eventb.core.identifier="monthlyProfiles" />
+    <org.eventb.core.variable name="4" org.eventb.core.identifier="confirmedMonths" />
+    <org.eventb.core.variable name="5" org.eventb.core.identifier="consumption" />
+    <org.eventb.core.variable name="6" org.eventb.core.identifier="currentMonth" />
+    <org.eventb.core.invariant name="7" org.eventb.core.label="inv5" org.eventb.core.predicate="profiles ∈ households ⇸ PROFILE" />
+    <org.eventb.core.invariant name="8" org.eventb.core.label="inv6" org.eventb.core.predicate="monthlyProfiles ∈ (dom(profiles) × ℕ1) ⇸ PROFILE" />
+    <org.eventb.core.invariant name="9" org.eventb.core.label="inv7" org.eventb.core.predicate="currentMonth ∈ ℕ1" />
+    <org.eventb.core.invariant name=":" org.eventb.core.label="inv8" org.eventb.core.predicate="confirmedMonths = dom(monthlyProfiles) ∩ (HOUSEHOLD × (1‥currentMonth))" />
+    <org.eventb.core.invariant name=";" org.eventb.core.label="inv9" org.eventb.core.predicate="confirmedMonths ⊆ households × (1‥currentMonth)" />
+    <org.eventb.core.invariant name="=" org.eventb.core.label="inv10" org.eventb.core.predicate="consumption ∈ (confirmedMonths × RESOURCE) ⇸ (0‥MAX_QUANTITY)" />
+    <org.eventb.core.invariant name="&gt;" org.eventb.core.label="inv11" org.eventb.core.predicate="∀k · k ↦ NATURAL_GAS ∈ dom(consumption) ⇒ k ∈ monthlyProfiles∼[GAS_PROFILE]" />
+    <org.eventb.core.invariant name="?" org.eventb.core.label="inv12" org.eventb.core.predicate="dom(consumption) ⊆ dom(monthlyProfiles) × RESOURCE" />
+    <org.eventb.core.event name="@" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="SaveHouseholdProfile">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="p ∈ PROFILE" />
+        <org.eventb.core.action name="+" org.eventb.core.assignment="profiles ≔ ({h} ⩤ profiles) ∪ {h ↦ p}" org.eventb.core.label="act1" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="A" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="SaveMonthlyProfile">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="h ∈ dom(profiles)" />
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd4" org.eventb.core.predicate="p ∈ PROFILE" />
+        <org.eventb.core.guard name="." org.eventb.core.label="grd5" org.eventb.core.predicate="p ∈ GAS_PROFILE ∨ ((h ↦ m) ↦ NATURAL_GAS) ∉ dom(consumption)" />
+        <org.eventb.core.action name="/" org.eventb.core.assignment="monthlyProfiles ≔ ({h ↦ m} ⩤ monthlyProfiles) ∪ {(h ↦ m) ↦ p}" org.eventb.core.label="act1" />
+        <org.eventb.core.action name="0" org.eventb.core.assignment="confirmedMonths ≔ confirmedMonths ∪ {h ↦ m}" org.eventb.core.label="act2" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="B" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="SaveFutureMonthlyProfile">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="p" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="h ∈ dom(profiles)" />
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="m ∈ ℕ1" />
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd4" org.eventb.core.predicate="m &gt; currentMonth" />
+        <org.eventb.core.guard name="." org.eventb.core.label="grd5" org.eventb.core.predicate="p ∈ PROFILE" />
+        <org.eventb.core.guard name="h4" org.eventb.core.label="grdGasConflict" org.eventb.core.predicate="p ∈ GAS_PROFILE ∨ ((h ↦ m) ↦ NATURAL_GAS) ∉ dom(consumption)" />
+        <org.eventb.core.guard name="animFuture" org.eventb.core.label="grdAnimationBound" org.eventb.core.predicate="m ≤ 48" />
+        <org.eventb.core.action name="/" org.eventb.core.assignment="monthlyProfiles ≔ ({h ↦ m} ⩤ monthlyProfiles) ∪ {(h ↦ m) ↦ p}" org.eventb.core.label="act1" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="C" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="AddConsumption">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="q" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="," org.eventb.core.label="grd2" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd3" org.eventb.core.predicate="h ↦ m ∈ confirmedMonths" />
+        <org.eventb.core.guard name="." org.eventb.core.label="grd4" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="/" org.eventb.core.label="grd5" org.eventb.core.predicate="q ∈ 0‥MAX_QUANTITY" />
+        <org.eventb.core.guard name="0" org.eventb.core.label="grd6" org.eventb.core.predicate="((h ↦ m) ↦ r) ∉ dom(consumption)" />
+        <org.eventb.core.guard name="1" org.eventb.core.label="grd7" org.eventb.core.predicate="r = NATURAL_GAS ⇒ h ↦ m ∈ monthlyProfiles∼[GAS_PROFILE]" />
+        <org.eventb.core.guard name="2" org.eventb.core.label="grd8" org.eventb.core.predicate="h ∈ dom(profiles)" />
+        <org.eventb.core.guard name="h4" org.eventb.core.label="grdMonthlyExists" org.eventb.core.predicate="h ↦ m ∈ dom(monthlyProfiles)" />
+        <org.eventb.core.action name="3" org.eventb.core.assignment="consumption ≔ consumption ∪ {((h ↦ m) ↦ r) ↦ q}" org.eventb.core.label="act1" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="D" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="UpdateConsumption">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="q" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="," org.eventb.core.label="grd2" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd3" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="." org.eventb.core.label="grd4" org.eventb.core.predicate="q ∈ 0‥MAX_QUANTITY" />
+        <org.eventb.core.guard name="/" org.eventb.core.label="grd5" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.action name="0" org.eventb.core.assignment="consumption ≔ ({(h ↦ m) ↦ r} ⩤ consumption) ∪ {((h ↦ m) ↦ r) ↦ q}" org.eventb.core.label="act1" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="E" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="DeleteConsumption">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="m" />
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="r" />
+        <org.eventb.core.parameter name="h1" org.eventb.core.identifier="h" />
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="h2" org.eventb.core.label="grdOwner" org.eventb.core.predicate="u ↦ h ∈ owner" />
+        <org.eventb.core.guard name="h3" org.eventb.core.label="grdHousehold" org.eventb.core.predicate="h ∈ households" />
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="m ∈ 1‥currentMonth" />
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="r ∈ RESOURCE" />
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd4" org.eventb.core.predicate="((h ↦ m) ↦ r) ∈ dom(consumption)" />
+        <org.eventb.core.action name="." org.eventb.core.assignment="consumption ≔ {(h ↦ m) ↦ r} ⩤ consumption" org.eventb.core.label="act1" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="F" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="AdvanceMonth">
+        <org.eventb.core.guard name="animAdvance" org.eventb.core.label="grdAnimationBound" org.eventb.core.predicate="currentMonth &lt; 48" />
+        <org.eventb.core.action name="'" org.eventb.core.assignment="currentMonth ≔ currentMonth + 1" org.eventb.core.label="act1" />
+        <org.eventb.core.action name="month2" org.eventb.core.label="act2" org.eventb.core.assignment="confirmedMonths ≔ dom(monthlyProfiles) ∩ (HOUSEHOLD × (1‥(currentMonth + 1)))" />
+    </org.eventb.core.event>
+    <org.eventb.core.invariant name="animMonthBound" org.eventb.core.label="invAnimationBound" org.eventb.core.predicate="currentMonth ∈ 1‥48" />
+</org.eventb.core.machineFile>

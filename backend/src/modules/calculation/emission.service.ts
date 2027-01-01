@@ -34,40 +34,23 @@ function parseFactor(value: string): Decimal {
   return factor;
 }
 
-export function calculateResourceEmission(
-  input: ConsumptionInput
-): Decimal {
-  const quantity =
-    parseQuantity(input.quantity);
+export function calculateResourceEmission(input: ConsumptionInput): Decimal {
+  const quantity = parseQuantity(input.quantity);
 
-  const factor =
-    parseFactor(input.factor);
+  const factor = parseFactor(input.factor);
 
   return quantity.mul(factor);
 }
 
-export function calculateMonthlyFootprint(
-  input: MonthlyFootprintInput
-): MonthlyFootprintResult {
-  if (
-    !Number.isInteger(input.members) ||
-    input.members < 1 ||
-    input.members > 30
-  ) {
+export function calculateMonthlyFootprint(input: MonthlyFootprintInput): MonthlyFootprintResult {
+  if (!Number.isInteger(input.members) || input.members < 1 || input.members > 30) {
     throw new Error("INVALID_MEMBER_COUNT");
   }
 
-  const emissions =
-    new Map<ResourceType, Decimal>();
+  const emissions = new Map<ResourceType, Decimal>();
 
   for (const record of input.records) {
-    if (
-      ![
-        "ELECTRICITY",
-        "NATURAL_GAS",
-        "WATER",
-      ].includes(record.resourceType)
-    ) {
+    if (!["ELECTRICITY", "NATURAL_GAS", "WATER"].includes(record.resourceType)) {
       throw new Error("INVALID_RESOURCE_TYPE");
     }
 
@@ -75,45 +58,28 @@ export function calculateMonthlyFootprint(
       throw new Error("DUPLICATE_RESOURCE");
     }
 
-    if (
-      record.resourceType === "NATURAL_GAS" &&
-      !input.hasGas
-    ) {
+    if (record.resourceType === "NATURAL_GAS" && !input.hasGas) {
       throw new Error("GAS_NOT_APPLICABLE");
     }
 
-    emissions.set(
-      record.resourceType,
-      calculateResourceEmission(record)
-    );
+    emissions.set(record.resourceType, calculateResourceEmission(record));
   }
 
-  const requiredResources: ResourceType[] = [
-    "ELECTRICITY",
-    "WATER",
-  ];
+  const requiredResources: ResourceType[] = ["ELECTRICITY", "WATER"];
 
   if (input.hasGas) {
     requiredResources.push("NATURAL_GAS");
   }
 
-  const missingResources =
-    requiredResources.filter(
-      (resource) => !emissions.has(resource)
-    );
+  const missingResources = requiredResources.filter((resource) => !emissions.has(resource));
 
-  const isComplete =
-    missingResources.length === 0;
+  const isComplete = missingResources.length === 0;
 
-  const electricity =
-    emissions.get("ELECTRICITY");
+  const electricity = emissions.get("ELECTRICITY");
 
-  const naturalGas = input.hasGas
-    ? emissions.get("NATURAL_GAS")
-    : new PreciseDecimal(0);
+  const naturalGas = input.hasGas ? emissions.get("NATURAL_GAS") : new PreciseDecimal(0);
 
-  const water =
-    emissions.get("WATER");
+  const water = emissions.get("WATER");
 
   let subtotal = new PreciseDecimal(0);
 
@@ -122,40 +88,27 @@ export function calculateMonthlyFootprint(
   }
 
   return {
-    electricityKgCo2e:
-      electricity?.toFixed() ?? null,
+    electricityKgCo2e: electricity?.toFixed() ?? null,
 
-    naturalGasKgCo2e:
-      naturalGas?.toFixed() ?? null,
+    naturalGasKgCo2e: naturalGas?.toFixed() ?? null,
 
-    waterKgCo2e:
-      water?.toFixed() ?? null,
+    waterKgCo2e: water?.toFixed() ?? null,
 
-    availableSubtotalKgCo2e:
-      subtotal.toFixed(),
+    availableSubtotalKgCo2e: subtotal.toFixed(),
 
-    totalKgCo2e:
-      isComplete
-        ? subtotal.toFixed()
-        : null,
+    totalKgCo2e: isComplete ? subtotal.toFixed() : null,
 
-    perPersonKgCo2e:
-      isComplete
-        ? subtotal.div(input.members).toFixed()
-        : null,
+    perPersonKgCo2e: isComplete ? subtotal.div(input.members).toFixed() : null,
 
     isComplete,
     missingResources,
   };
 }
 
-export function formatEmission(
-  value: string | null
-): string | null {
+export function formatEmission(value: string | null): string | null {
   if (value === null) {
     return null;
   }
 
-  return new PreciseDecimal(value)
-    .toFixed(2);
+  return new PreciseDecimal(value).toFixed(2);
 }

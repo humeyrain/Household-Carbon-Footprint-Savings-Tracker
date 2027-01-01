@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd" version="3">
+    <org.eventb.core.extendsContext name="'" org.eventb.core.target="C0"/>
+    <org.eventb.core.carrierSet name="(" org.eventb.core.identifier="RESOURCE"/>
+    <org.eventb.core.carrierSet name=")" org.eventb.core.identifier="HEATING"/>
+    <org.eventb.core.constant name="*" org.eventb.core.identifier="ELECTRICITY"/>
+    <org.eventb.core.constant name="+" org.eventb.core.identifier="NATURAL_GAS"/>
+    <org.eventb.core.constant name="," org.eventb.core.identifier="WATER"/>
+    <org.eventb.core.constant name="-" org.eventb.core.identifier="GAS_HEATING"/>
+    <org.eventb.core.constant name="." org.eventb.core.identifier="CENTRAL"/>
+    <org.eventb.core.constant name="/" org.eventb.core.identifier="ELECTRIC"/>
+    <org.eventb.core.constant name="0" org.eventb.core.identifier="STOVE"/>
+    <org.eventb.core.constant name="1" org.eventb.core.identifier="OTHER"/>
+    <org.eventb.core.constant name="2" org.eventb.core.identifier="PROFILE"/>
+    <org.eventb.core.constant name="3" org.eventb.core.identifier="GAS_PROFILE"/>
+    <org.eventb.core.constant name="4" org.eventb.core.identifier="MAX_QUANTITY"/>
+    <org.eventb.core.axiom name="5" org.eventb.core.label="axm1" org.eventb.core.predicate="partition(RESOURCE, {ELECTRICITY}, {NATURAL_GAS}, {WATER})"/>
+    <org.eventb.core.axiom name="6" org.eventb.core.label="axm2" org.eventb.core.predicate="partition(HEATING, {GAS_HEATING}, {CENTRAL}, {ELECTRIC}, {STOVE}, {OTHER})"/>
+    <org.eventb.core.axiom name="7" org.eventb.core.label="axm3" org.eventb.core.predicate="PROFILE = {n,g,t,b,e,a,d · n ∈ 1‥30 ∧ g ∈ BOOL ∧ t ∈ HEATING ∧ b ∈ BOOL ∧ e ∈ BOOL ∧ a ∈ BOOL ∧ d ∈ BOOL ∧ (b = TRUE ⇒ g = TRUE) ∧ (t = GAS_HEATING ⇒ g = TRUE ∧ b = TRUE) ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}"/>
+    <org.eventb.core.axiom name="8" org.eventb.core.label="axm4" org.eventb.core.predicate="GAS_PROFILE = PROFILE ∩ ((1‥30) × ({TRUE} × (HEATING × (BOOL × (BOOL × (BOOL × BOOL))))))"/>
+    <org.eventb.core.axiom name="9" org.eventb.core.label="axm5" org.eventb.core.predicate="MAX_QUANTITY = 999999999999999999"/>
+</org.eventb.core.contextFile>

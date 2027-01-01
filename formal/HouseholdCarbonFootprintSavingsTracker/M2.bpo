@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="HOUSEHOLD" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="USER" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="HEATING" org.eventb.core.type="ℙ(HEATING)"/>
+        <org.eventb.core.poIdentifier name="RESOURCE" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="WATER" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="ELECTRIC" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="OTHER" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="CENTRAL" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="GAS_HEATING" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="NATURAL_GAS" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="STOVE" org.eventb.core.type="HEATING"/>
+        <org.eventb.core.poIdentifier name="PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="MAX_QUANTITY" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="GAS_PROFILE" org.eventb.core.type="ℙ(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL))))))"/>
+        <org.eventb.core.poIdentifier name="ELECTRICITY" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITZ" org.eventb.core.predicate="partition(RESOURCE,{ELECTRICITY},{NATURAL_GAS},{WATER})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT[" org.eventb.core.predicate="partition(HEATING,{GAS_HEATING},{CENTRAL},{ELECTRIC},{STOVE},{OTHER})" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#6"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT\" org.eventb.core.predicate="PROFILE={n⦂ℤ,g⦂BOOL,t⦂HEATING,b⦂BOOL,e⦂BOOL,a⦂BOOL,d⦂BOOL·n∈1 ‥ 30∧g∈BOOL∧t∈HEATING∧b∈BOOL∧e∈BOOL∧a∈BOOL∧d∈BOOL∧(b=TRUE⇒g=TRUE)∧(t=GAS_HEATING⇒g=TRUE∧b=TRUE) ∣ n ↦ (g ↦ (t ↦ (b ↦ (e ↦ (a ↦ d)))))}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#7"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT]" org.eventb.core.predicate="GAS_PROFILE=PROFILE∩(1 ‥ 30 × ({TRUE} × (HEATING × (BOOL × (BOOL × (BOOL × BOOL))))))" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#8"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT^" org.eventb.core.predicate="MAX_QUANTITY=999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C1.buc|org.eventb.core.contextFile#C1|org.eventb.core.axiom#9"/>
+        <org.eventb.core.poIdentifier name="CENT_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="MAX_TARGET" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="MAX_FACTOR" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="FACTOR" org.eventb.core.type="ℙ(RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="FACTOR_SCALE" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT_" org.eventb.core.predicate="MAX_FACTOR=999999999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i7"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTIT`" org.eventb.core.predicate="MAX_TARGET=99999999999999999999" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i8"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITa" org.eventb.core.predicate="FACTOR_SCALE=1000000000000" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i9"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITb" org.eventb.core.predicate="CENT_SCALE=10000000000000" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i10"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITc" org.eventb.core.predicate="FACTOR∈RESOURCE → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i11"/>
+        <org.eventb.core.poPredicate name="MAX_QUANTITd" org.eventb.core.predicate="FACTOR={ELECTRICITY ↦ 462000000000,NATURAL_GAS ↦ 1936536910000,WATER ↦ 191300000000}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/C2.buc|org.eventb.core.contextFile#C2|org.eventb.core.axiom#i12"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="users" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="monthlyProfiles" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+        <org.eventb.core.poIdentifier name="recordFactors" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="owner" org.eventb.core.type="ℙ(USER×HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="confirmedMonths" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="currentMonth" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="goals" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×ℤ)"/>
+        <org.eventb.core.poIdentifier name="loggedIn" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="consumption" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="households" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="profiles" org.eventb.core.type="ℙ(HOUSEHOLD×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+        <org.eventb.core.poPredicate name="monthlyProfilet" org.eventb.core.predicate="users⊆USER" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poPredicate name="monthlyProfileu" org.eventb.core.predicate="households⊆HOUSEHOLD" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.invariant#."/>
+        <org.eventb.core.poPredicate name="monthlyProfilev" org.eventb.core.predicate="owner∈users ⤖ households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.invariant#\/"/>
+        <org.eventb.core.poPredicate name="monthlyProfilew" org.eventb.core.predicate="loggedIn⊆users" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.invariant#0"/>
+        <org.eventb.core.poPredicate name="monthlyProfilex" org.eventb.core.predicate="profiles∈households ⇸ PROFILE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#7"/>
+        <org.eventb.core.poPredicate name="monthlyProfiley" org.eventb.core.predicate="monthlyProfiles∈dom(profiles) × ℕ1 ⇸ PROFILE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#8"/>
+        <org.eventb.core.poPredicate name="monthlyProfilez" org.eventb.core.predicate="currentMonth∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#9"/>
+        <org.eventb.core.poPredicate name="monthlyProfile{" org.eventb.core.predicate="confirmedMonths=dom(monthlyProfiles)∩(HOUSEHOLD × 1 ‥ currentMonth)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#:"/>
+        <org.eventb.core.poPredicate name="monthlyProfile|" org.eventb.core.predicate="confirmedMonths⊆households × 1 ‥ currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#;"/>
+        <org.eventb.core.poPredicate name="monthlyProfile}" org.eventb.core.predicate="consumption∈confirmedMonths × RESOURCE ⇸ 0 ‥ MAX_QUANTITY" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#="/>
+        <org.eventb.core.poPredicate name="monthlyProfile~" org.eventb.core.predicate="∀k⦂HOUSEHOLD×ℤ·k ↦ NATURAL_GAS∈dom(consumption)⇒k∈monthlyProfiles∼[GAS_PROFILE]" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#&gt;"/>
+        <org.eventb.core.poPredicate name="monthlyProfilf'" org.eventb.core.predicate="dom(consumption)⊆dom(monthlyProfiles) × RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.invariant#?"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="INITIALISATION/inv13/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilet"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(∅ ⦂ ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ))∈dom(∅ ⦂ ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#-"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i16"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#INITIALISATION\/inv13\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="INITIALISATION/inv14/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilet"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(∅ ⦂ ℙ(HOUSEHOLD×ℤ×ℤ))∈dom(∅ ⦂ ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#-"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i16"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#INITIALISATION\/inv14\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilet" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="currentMonth'" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="owner'" org.eventb.core.type="ℙ(USER×HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="goals'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×ℤ)"/>
+        <org.eventb.core.poIdentifier name="confirmedMonths'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="users'" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="recordFactors'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="households'" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="loggedIn'" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="profiles'" org.eventb.core.type="ℙ(HOUSEHOLD×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+        <org.eventb.core.poIdentifier name="consumption'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="monthlyProfiles'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilet" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilet" org.eventb.core.poStamp="0"/>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfileu" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="owner'" org.eventb.core.type="ℙ(USER×HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="users'" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="households'" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfileu" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfileu" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈USER ∖ users" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#1|org.eventb.core.guard#)"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="h∈HOUSEHOLD ∖ households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#1|org.eventb.core.guard#*"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilev" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="loggedIn'" org.eventb.core.type="ℙ(USER)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilev" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilev" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈users" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#2|org.eventb.core.guard#("/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u∉loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#2|org.eventb.core.guard#)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilew" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="loggedIn'" org.eventb.core.type="ℙ(USER)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilew" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilew" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#3|org.eventb.core.guard#("/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="DeleteAccount/inv13/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilex"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="({h} × ℕ1 × RESOURCE) ⩤ recordFactors∈dom(({h} × ℕ1 × RESOURCE) ⩤ consumption) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#1"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i20"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#DeleteAccount\/inv13\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="DeleteAccount/inv14/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilex"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="({h} × ℕ1) ⩤ goals∈dom(({h} × ℕ1) ⩤ monthlyProfiles) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#1"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i20"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#DeleteAccount\/inv14\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilex" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="owner'" org.eventb.core.type="ℙ(USER×HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="goals'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×ℤ)"/>
+        <org.eventb.core.poIdentifier name="confirmedMonths'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="users'" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="recordFactors'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="households'" org.eventb.core.type="ℙ(HOUSEHOLD)"/>
+        <org.eventb.core.poIdentifier name="loggedIn'" org.eventb.core.type="ℙ(USER)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="profiles'" org.eventb.core.type="ℙ(HOUSEHOLD×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+        <org.eventb.core.poIdentifier name="consumption'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="monthlyProfiles'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilex" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilex" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M0.bum|org.eventb.core.machineFile#M0|org.eventb.core.event#4|org.eventb.core.guard#("/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#1|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#1|org.eventb.core.guard#h3"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfiley" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))"/>
+        <org.eventb.core.poIdentifier name="profiles'" org.eventb.core.type="ℙ(HOUSEHOLD×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfiley" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfiley" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#@|org.eventb.core.guard#)"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#@|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#@|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="p∈PROFILE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#@|org.eventb.core.guard#*"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="SaveMonthlyProfile/inv14/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilez"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="goals∈dom(({h ↦ m} ⩤ monthlyProfiles)∪{h ↦ m ↦ p}) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i22"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#SaveMonthlyProfile\/inv14\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilez" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="confirmedMonths'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="monthlyProfiles'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilez" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilez" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="h∈dom(profiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m∈1 ‥ currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="p∈PROFILE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#-"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="p∈GAS_PROFILE∨h ↦ m ↦ NATURAL_GAS∉dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#A|org.eventb.core.guard#."/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="SaveFutureMonthlyProfile/inv14/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile{"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="goals∈dom(({h ↦ m} ⩤ monthlyProfiles)∪{h ↦ m ↦ p}) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i23"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#SaveFutureMonthlyProfile\/inv14\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfile{" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="monthlyProfiles'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×(ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))))"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfile{" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfile{" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="h∈dom(profiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="m&gt;currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#-"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="p∈PROFILE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#."/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="p∈GAS_PROFILE∨h ↦ m ↦ NATURAL_GAS∉dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#B|org.eventb.core.guard#h4"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="AddConsumption/inv13/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile\|"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="recordFactors∪{h ↦ m ↦ r ↦ FACTOR(r)}∈dom(consumption∪{h ↦ m ↦ r ↦ q}) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i24"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#AddConsumption\/inv13\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="AddConsumption/act2/WD" org.eventb.core.accurate="true" org.eventb.core.poDesc="Well-definedness of action" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile\|"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="r∈dom(FACTOR)∧FACTOR∈RESOURCE ⇸ ℤ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i24|org.eventb.core.action#i2"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i24|org.eventb.core.action#i2"/>
+        <org.eventb.core.poSelHint name="SEQHYS" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile\|"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfile|" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="q" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="recordFactors'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="r" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="consumption'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfile|" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfile\|" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈1 ‥ currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="h ↦ m∈confirmedMonths" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#-"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="r∈RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#."/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="q∈0 ‥ MAX_QUANTITY" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#\/"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="h ↦ m ↦ r∉dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#0"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="r=NATURAL_GAS⇒h ↦ m∈monthlyProfiles∼[GAS_PROFILE]" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#1"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="h∈dom(profiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#2"/>
+        <org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#C|org.eventb.core.guard#h4"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="UpdateConsumption/inv13/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile}"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="recordFactors∈dom(({h ↦ m ↦ r} ⩤ consumption)∪{h ↦ m ↦ r ↦ q}) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i25"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#UpdateConsumption\/inv13\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfile}" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="q" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="r" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="consumption'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfile}" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfile}" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈1 ‥ currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="r∈RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#-"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="q∈0 ‥ MAX_QUANTITY" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#."/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="h ↦ m ↦ r∈dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#D|org.eventb.core.guard#\/"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="DeleteConsumption/inv13/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfile~"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="{h ↦ m ↦ r} ⩤ recordFactors∈dom({h ↦ m ↦ r} ⩤ consumption) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i26"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#DeleteConsumption\/inv13\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfile~" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="recordFactors'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="r" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="consumption'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×RESOURCE×ℤ)"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfile~" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfile~" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#h2"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#h3"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈1 ‥ currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#+"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="r∈RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#,"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m ↦ r∈dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M1.bum|org.eventb.core.machineFile#M1|org.eventb.core.event#E|org.eventb.core.guard#-"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf'" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="currentMonth'" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="confirmedMonths'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf'" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf'" org.eventb.core.poStamp="0"/>
+    <org.eventb.core.poSequent name="SaveGoal/inv14/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTALLHYPmonthlyProfilf("/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="({h ↦ m} ⩤ goals)∪{h ↦ m ↦ target}∈dom(monthlyProfiles) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poSequent#SaveGoal\/inv14\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf(" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="goals'" org.eventb.core.type="ℙ(HOUSEHOLD×ℤ×ℤ)"/>
+        <org.eventb.core.poIdentifier name="target" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf(" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf(" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i5"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i6"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i7"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i8"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m≥currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i9"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h∈dom(profiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i10"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i11"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="target∈1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i28|org.eventb.core.guard#i12"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf)" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="q" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="f" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="r" org.eventb.core.type="RESOURCE"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="em" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf)" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf)" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i8"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i9"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i10"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i11"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m≤currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i12"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="r∈RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i13"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="h ↦ m ↦ r ↦ q∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i14"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="h ↦ m ↦ r ↦ f∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i15"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="em=q∗f" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i29|org.eventb.core.guard#i16"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf*" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf*" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf*" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i4"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i5"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i6"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i7"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m≤currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i8"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m∉dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i30|org.eventb.core.guard#i9"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf+" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="req" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf+" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf+" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i5"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i6"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i7"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i8"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m≤currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i9"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i10"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="req⊆RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i11"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req=RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i12"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req={ELECTRICITY,WATER}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i13"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="¬{h ↦ m} × req⊆dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i31|org.eventb.core.guard#i14"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf," org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="total" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="qw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="personCents" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="totalCents" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="n" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="qe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="g" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="fw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="req" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="fe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="p" org.eventb.core.type="ℤ×(BOOL×(HEATING×(BOOL×(BOOL×(BOOL×BOOL)))))"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf," org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf," org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i15"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i16"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i17"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i18"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m≤currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i19"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i20"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="req⊆RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i21"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req=RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i22"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req={ELECTRICITY,WATER}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i23"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="{h ↦ m} × req⊆dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i24"/>
+        <org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ qe∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i25"/>
+        <org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ fe∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i26"/>
+        <org.eventb.core.poPredicate name="PRD12" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ qw∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i27"/>
+        <org.eventb.core.poPredicate name="PRD13" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ fw∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i28"/>
+        <org.eventb.core.poPredicate name="PRD14" org.eventb.core.predicate="g∈ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i29"/>
+        <org.eventb.core.poPredicate name="PRD15" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒(∃qg⦂ℤ,fg⦂ℤ·h ↦ m ↦ NATURAL_GAS ↦ qg∈consumption∧h ↦ m ↦ NATURAL_GAS ↦ fg∈recordFactors∧g=qg∗fg)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i30"/>
+        <org.eventb.core.poPredicate name="PRD16" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒g=0" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i31"/>
+        <org.eventb.core.poPredicate name="PRD17" org.eventb.core.predicate="total=qe∗fe+qw∗fw+g" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i32"/>
+        <org.eventb.core.poPredicate name="PRD18" org.eventb.core.predicate="n∈1 ‥ 30" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i33"/>
+        <org.eventb.core.poPredicate name="PRD19" org.eventb.core.predicate="h ↦ m ↦ p∈monthlyProfiles" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i34"/>
+        <org.eventb.core.poPredicate name="PRD20" org.eventb.core.predicate="p∈{n} × (BOOL × (HEATING × (BOOL × (BOOL × (BOOL × BOOL)))))" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i35"/>
+        <org.eventb.core.poPredicate name="PRD21" org.eventb.core.predicate="totalCents∈ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i36"/>
+        <org.eventb.core.poPredicate name="PRD22" org.eventb.core.predicate="personCents∈ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i37"/>
+        <org.eventb.core.poPredicate name="PRD23" org.eventb.core.predicate="2∗totalCents∗CENT_SCALE≤2∗total+CENT_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i38"/>
+        <org.eventb.core.poPredicate name="PRD24" org.eventb.core.predicate="2∗total+CENT_SCALE&lt;2∗(totalCents+1)∗CENT_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i39"/>
+        <org.eventb.core.poPredicate name="PRD25" org.eventb.core.predicate="2∗personCents∗n∗CENT_SCALE≤2∗total+n∗CENT_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i40"/>
+        <org.eventb.core.poPredicate name="PRD26" org.eventb.core.predicate="2∗total+n∗CENT_SCALE&lt;2∗(personCents+1)∗n∗CENT_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i32|org.eventb.core.guard#i41"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf-" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf-" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf-" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i33|org.eventb.core.guard#i4"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i33|org.eventb.core.guard#i5"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i33|org.eventb.core.guard#i6"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i33|org.eventb.core.guard#i7"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="h ↦ m∉dom(goals)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i33|org.eventb.core.guard#i8"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf." org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="target" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="req" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf." org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf." org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i6"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i7"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i8"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i9"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i10"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m ↦ target∈goals" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i11"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="req⊆RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i12"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req=RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i13"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req={ELECTRICITY,WATER}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i14"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="m≥currentMonth∨¬{h ↦ m} × req⊆dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i34|org.eventb.core.guard#i15"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf/" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="total" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="qw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="target" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="qe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="g" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="fw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="req" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="fe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf/" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf\/" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i12"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i13"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i14"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i15"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m&lt;currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i16"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i17"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="h ↦ m ↦ target∈goals" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i18"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="req⊆RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i19"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req=RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i20"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req={ELECTRICITY,WATER}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i21"/>
+        <org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="{h ↦ m} × req⊆dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i22"/>
+        <org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ qe∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i23"/>
+        <org.eventb.core.poPredicate name="PRD12" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ fe∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i24"/>
+        <org.eventb.core.poPredicate name="PRD13" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ qw∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i25"/>
+        <org.eventb.core.poPredicate name="PRD14" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ fw∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i26"/>
+        <org.eventb.core.poPredicate name="PRD15" org.eventb.core.predicate="g∈ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i27"/>
+        <org.eventb.core.poPredicate name="PRD16" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒(∃qg⦂ℤ,fg⦂ℤ·h ↦ m ↦ NATURAL_GAS ↦ qg∈consumption∧h ↦ m ↦ NATURAL_GAS ↦ fg∈recordFactors∧g=qg∗fg)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i28"/>
+        <org.eventb.core.poPredicate name="PRD17" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒g=0" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i29"/>
+        <org.eventb.core.poPredicate name="PRD18" org.eventb.core.predicate="total=qe∗fe+qw∗fw+g" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i30"/>
+        <org.eventb.core.poPredicate name="PRD19" org.eventb.core.predicate="total≤target∗FACTOR_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i35|org.eventb.core.guard#i31"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTmonthlyProfilf0" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="total" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="u" org.eventb.core.type="USER"/>
+        <org.eventb.core.poIdentifier name="qw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="target" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="qe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="g" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="fw" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="req" org.eventb.core.type="ℙ(RESOURCE)"/>
+        <org.eventb.core.poIdentifier name="h" org.eventb.core.type="HOUSEHOLD"/>
+        <org.eventb.core.poIdentifier name="fe" org.eventb.core.type="ℤ"/>
+        <org.eventb.core.poIdentifier name="m" org.eventb.core.type="ℤ"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPmonthlyProfilf0" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#EVTIDENTmonthlyProfilf0" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="u∈loggedIn" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i12"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="u ↦ h∈owner" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i13"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="h∈households" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i14"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="m∈ℕ1" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i15"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="m&lt;currentMonth" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i16"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="h ↦ m∈dom(monthlyProfiles)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i17"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="h ↦ m ↦ target∈goals" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i18"/>
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="req⊆RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i19"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req=RESOURCE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i20"/>
+        <org.eventb.core.poPredicate name="PRD9" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒req={ELECTRICITY,WATER}" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i21"/>
+        <org.eventb.core.poPredicate name="PRD10" org.eventb.core.predicate="{h ↦ m} × req⊆dom(consumption)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i22"/>
+        <org.eventb.core.poPredicate name="PRD11" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ qe∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i23"/>
+        <org.eventb.core.poPredicate name="PRD12" org.eventb.core.predicate="h ↦ m ↦ ELECTRICITY ↦ fe∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i24"/>
+        <org.eventb.core.poPredicate name="PRD13" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ qw∈consumption" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i25"/>
+        <org.eventb.core.poPredicate name="PRD14" org.eventb.core.predicate="h ↦ m ↦ WATER ↦ fw∈recordFactors" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i26"/>
+        <org.eventb.core.poPredicate name="PRD15" org.eventb.core.predicate="g∈ℕ" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i27"/>
+        <org.eventb.core.poPredicate name="PRD16" org.eventb.core.predicate="h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒(∃qg⦂ℤ,fg⦂ℤ·h ↦ m ↦ NATURAL_GAS ↦ qg∈consumption∧h ↦ m ↦ NATURAL_GAS ↦ fg∈recordFactors∧g=qg∗fg)" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i28"/>
+        <org.eventb.core.poPredicate name="PRD17" org.eventb.core.predicate="¬h ↦ m∈monthlyProfiles∼[GAS_PROFILE]⇒g=0" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i29"/>
+        <org.eventb.core.poPredicate name="PRD18" org.eventb.core.predicate="total=qe∗fe+qw∗fw+g" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i30"/>
+        <org.eventb.core.poPredicate name="PRD19" org.eventb.core.predicate="total&gt;target∗FACTOR_SCALE" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.event#i36|org.eventb.core.guard#i31"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/HouseholdCarbonFootprintSavingsTracker/M2.bpo|org.eventb.core.poFile#M2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="recordFactors∈dom(consumption) → 1 ‥ MAX_FACTOR" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i14"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="goals∈dom(monthlyProfiles) ⇸ 1 ‥ MAX_TARGET" org.eventb.core.source="/HouseholdCarbonFootprintSavingsTracker/M2.bum|org.eventb.core.machineFile#M2|org.eventb.core.invariant#i15"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

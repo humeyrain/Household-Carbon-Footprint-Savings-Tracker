@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd" version="3">
+    <org.eventb.core.extendsContext name="i1" org.eventb.core.target="C1" />
+    <org.eventb.core.constant name="i2" org.eventb.core.identifier="FACTOR" />
+    <org.eventb.core.constant name="i3" org.eventb.core.identifier="MAX_FACTOR" />
+    <org.eventb.core.constant name="i4" org.eventb.core.identifier="MAX_TARGET" />
+    <org.eventb.core.constant name="i5" org.eventb.core.identifier="FACTOR_SCALE" />
+    <org.eventb.core.constant name="i6" org.eventb.core.identifier="CENT_SCALE" />
+    <org.eventb.core.axiom name="i7" org.eventb.core.label="axm6" org.eventb.core.predicate="MAX_FACTOR = 999999999999999999999999" />
+    <org.eventb.core.axiom name="i8" org.eventb.core.label="axm7" org.eventb.core.predicate="MAX_TARGET = 99999999999999999999" />
+    <org.eventb.core.axiom name="i9" org.eventb.core.label="axm8" org.eventb.core.predicate="FACTOR_SCALE = 1000000000000" />
+    <org.eventb.core.axiom name="i10" org.eventb.core.label="axm9" org.eventb.core.predicate="CENT_SCALE = 10000000000000" />
+    <org.eventb.core.axiom name="i11" org.eventb.core.label="axm10" org.eventb.core.predicate="FACTOR ∈ RESOURCE → (1‥MAX_FACTOR)" />
+    <org.eventb.core.axiom name="i12" org.eventb.core.label="axm11" org.eventb.core.predicate="FACTOR = {ELECTRICITY ↦ 462000000000, NATURAL_GAS ↦ 1936536910000, WATER ↦ 191300000000}" />
+</org.eventb.core.contextFile>
