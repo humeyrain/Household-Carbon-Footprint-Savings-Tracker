@@ -1,3 +1,5 @@
+> Requirements baseline; implementation and validation evidence is tracked in [final-verification.md](final-verification.md). The initial illustrative factor values below are not the current versioned seed values; see [emission-factors-2026.md](emission-factors-2026.md) and database/seeds/002_emission_factors.sql.
+
 # Household Carbon Footprint & Savings Tracker
 
 # Software Requirements Specification (SRS)

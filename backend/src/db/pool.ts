@@ -15,9 +15,7 @@ export function getPool(): Pool {
   const port = Number(process.env.DB_PORT ?? 5432);
 
   if (!host || !database || !user || !password) {
-    throw new Error(
-      "Database configuration is incomplete."
-    );
+    throw new Error("Database configuration is incomplete.");
   }
 
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -45,9 +43,7 @@ export function getPool(): Pool {
 
 export async function checkDatabaseConnection(): Promise<boolean> {
   try {
-    const result = await getPool().query(
-      "SELECT 1 AS connected"
-    );
+    const result = await getPool().query("SELECT 1 AS connected");
 
     return result.rows[0]?.connected === 1;
   } catch {

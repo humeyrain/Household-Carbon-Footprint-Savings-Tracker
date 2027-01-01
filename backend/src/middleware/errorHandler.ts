@@ -1,8 +1,4 @@
-import type {
-  Request,
-  Response,
-  NextFunction,
-} from "express";
+import type { Request, Response, NextFunction } from "express";
 
 import { ZodError } from "zod";
 
@@ -10,7 +6,7 @@ export function errorHandler(
   error: unknown,
   _req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): void {
   if (res.headersSent) {
     next(error);
@@ -35,10 +31,7 @@ export function errorHandler(
     constraint?: string;
   };
 
-  if (
-    databaseError?.code === "23505" &&
-    databaseError.constraint === "users_email_key"
-  ) {
+  if (databaseError?.code === "23505" && databaseError.constraint === "users_email_key") {
     res.status(409).json({
       success: false,
       error: {
@@ -74,10 +67,7 @@ export function errorHandler(
     return;
   }
 
-  const message =
-    error instanceof Error
-      ? error.message
-      : "";
+  const message = error instanceof Error ? error.message : "";
 
   if (message === "INVALID_CREDENTIALS") {
     res.status(401).json({

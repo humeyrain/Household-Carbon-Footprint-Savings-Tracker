@@ -1,8 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
 import {
   hashPassword,
@@ -10,9 +6,7 @@ import {
   validatePassword,
 } from "../../src/modules/auth/password.service";
 
-import {
-  registrationSchema,
-} from "../../src/modules/auth/auth.validation";
+import { registrationSchema } from "../../src/modules/auth/auth.validation";
 
 describe("Password security", () => {
   it("hashes passwords instead of storing plaintext", async () => {
@@ -22,30 +16,21 @@ describe("Password security", () => {
 
     expect(hash).not.toBe(password);
 
-    expect(
-      await verifyPassword(password, hash)
-    ).toBe(true);
+    expect(await verifyPassword(password, hash)).toBe(true);
   });
 
   it("rejects an incorrect password", async () => {
-    const hash =
-      await hashPassword("CorrectPassword123");
+    const hash = await hashPassword("CorrectPassword123");
 
-    expect(
-      await verifyPassword("WrongPassword", hash)
-    ).toBe(false);
+    expect(await verifyPassword("WrongPassword", hash)).toBe(false);
   });
 
   it("rejects short passwords", () => {
-    expect(
-      () => validatePassword("abc")
-    ).toThrow("PASSWORD_TOO_SHORT");
+    expect(() => validatePassword("abc")).toThrow("PASSWORD_TOO_SHORT");
   });
 
   it("rejects passwords exceeding 72 bytes", () => {
-    expect(
-      () => validatePassword("a".repeat(73))
-    ).toThrow("PASSWORD_TOO_LONG");
+    expect(() => validatePassword("a".repeat(73))).toThrow("PASSWORD_TOO_LONG");
   });
 
   it("normalizes an email address", () => {
@@ -54,8 +39,7 @@ describe("Password security", () => {
       password: "ValidPassword123",
     });
 
-    expect(result.email)
-      .toBe("test@example.com");
+    expect(result.email).toBe("test@example.com");
   });
 
   it("rejects invalid email addresses", () => {

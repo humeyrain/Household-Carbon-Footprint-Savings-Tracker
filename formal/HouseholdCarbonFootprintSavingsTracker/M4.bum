@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="i1" org.eventb.core.target="M3" />
+    <org.eventb.core.seesContext name="i2" org.eventb.core.target="C4" />
+    <org.eventb.core.variable name="i3" org.eventb.core.identifier="users" />
+    <org.eventb.core.variable name="i4" org.eventb.core.identifier="households" />
+    <org.eventb.core.variable name="i5" org.eventb.core.identifier="owner" />
+    <org.eventb.core.variable name="i6" org.eventb.core.identifier="loggedIn" />
+    <org.eventb.core.variable name="i7" org.eventb.core.identifier="profiles" />
+    <org.eventb.core.variable name="i8" org.eventb.core.identifier="monthlyProfiles" />
+    <org.eventb.core.variable name="i9" org.eventb.core.identifier="confirmedMonths" />
+    <org.eventb.core.variable name="i10" org.eventb.core.identifier="consumption" />
+    <org.eventb.core.variable name="i11" org.eventb.core.identifier="currentMonth" />
+    <org.eventb.core.variable name="i12" org.eventb.core.identifier="recordFactors" />
+    <org.eventb.core.variable name="i13" org.eventb.core.identifier="goals" />
+    <org.eventb.core.variable name="i14" org.eventb.core.identifier="observedTemperature" />
+    <org.eventb.core.variable name="i15" org.eventb.core.identifier="dailyHdd" />
+    <org.eventb.core.variable name="i16" org.eventb.core.identifier="clock" />
+    <org.eventb.core.variable name="i17" org.eventb.core.identifier="forecastExpiry" />
+    <org.eventb.core.variable name="i18" org.eventb.core.identifier="forecastEvidence" />
+    <org.eventb.core.variable name="i19" org.eventb.core.identifier="emails" />
+    <org.eventb.core.variable name="i20" org.eventb.core.identifier="passwordHashes" />
+    <org.eventb.core.variable name="i21" org.eventb.core.identifier="sessions" />
+    <org.eventb.core.variable name="i22" org.eventb.core.identifier="sessionExpires" />
+    <org.eventb.core.variable name="i23" org.eventb.core.identifier="issuedSessions" />
+    <org.eventb.core.invariant name="i24" org.eventb.core.label="inv24" org.eventb.core.predicate="emails ∈ users ↣ EMAIL" />
+    <org.eventb.core.invariant name="i25" org.eventb.core.label="inv25" org.eventb.core.predicate="passwordHashes ∈ users → ran(VERIFY_PASSWORD)" />
+    <org.eventb.core.invariant name="i26" org.eventb.core.label="inv26" org.eventb.core.predicate="sessions ∈ SESSION_ID ⇸ users" />
+    <org.eventb.core.invariant name="i27" org.eventb.core.label="inv27" org.eventb.core.predicate="sessionExpires ∈ dom(sessions) → ℕ" />
+    <org.eventb.core.invariant name="i28" org.eventb.core.label="inv28" org.eventb.core.predicate="loggedIn = ran(sessions)" />
+    <org.eventb.core.invariant name="i29" org.eventb.core.label="inv29" org.eventb.core.predicate="issuedSessions ⊆ SESSION_ID" />
+    <org.eventb.core.invariant name="i30" org.eventb.core.label="inv30" org.eventb.core.predicate="dom(sessions) ⊆ issuedSessions" />
+    <org.eventb.core.invariant name="i31" org.eventb.core.label="inv31" org.eventb.core.predicate="∀s,t · s ↦ t ∈ sessionExpires ⇒ t ≤ clock + SESSION_TTL" />
+    <org.eventb.core.event name="i32" org.eventb.core.label="INITIALISATION" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.action name="i1" org.eventb.core.label="act17" org.eventb.core.assignment="emails ≔ ∅" />
+        <org.eventb.core.action name="i2" org.eventb.core.label="act18" org.eventb.core.assignment="passwordHashes ≔ ∅" />
+        <org.eventb.core.action name="i3" org.eventb.core.label="act19" org.eventb.core.assignment="sessions ≔ ∅" />
+        <org.eventb.core.action name="i4" org.eventb.core.label="act20" org.eventb.core.assignment="sessionExpires ≔ ∅" />
+        <org.eventb.core.action name="i5" org.eventb.core.label="act21" org.eventb.core.assignment="issuedSessions ≔ ∅" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i33" org.eventb.core.label="RegisterUser" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RegisterUser" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="mail" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="pw" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="digest" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="mail ∈ EMAIL ∖ ran(emails)" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="pw ∈ REG_PASSWORD" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="pw ↦ digest ∈ VERIFY_PASSWORD" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act4" org.eventb.core.assignment="emails ≔ emails ∪ {u ↦ mail}" />
+        <org.eventb.core.action name="i9" org.eventb.core.label="act5" org.eventb.core.assignment="passwordHashes ≔ passwordHashes ∪ {u ↦ digest}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i34" org.eventb.core.label="Login" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Login" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="mail" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="pw" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="digest" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ↦ mail ∈ emails" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="u ↦ digest ∈ passwordHashes" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="pw ∈ LOGIN_PASSWORD" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="pw ↦ digest ∈ VERIFY_PASSWORD" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="sid ∈ SESSION_ID ∖ issuedSessions" />
+        <org.eventb.core.action name="i11" org.eventb.core.label="act2" org.eventb.core.assignment="sessions ≔ sessions ∪ {sid ↦ u}" />
+        <org.eventb.core.action name="i12" org.eventb.core.label="act3" org.eventb.core.assignment="sessionExpires ≔ sessionExpires ∪ {sid ↦ (clock + SESSION_TTL)}" />
+        <org.eventb.core.action name="i13" org.eventb.core.label="act4" org.eventb.core.assignment="issuedSessions ≔ issuedSessions ∪ {sid}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i35" org.eventb.core.label="Logout" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Logout" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="sessions∼[{u}] = {sid}" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act2" org.eventb.core.assignment="sessions ≔ {sid} ⩤ sessions" />
+        <org.eventb.core.action name="i9" org.eventb.core.label="act3" org.eventb.core.assignment="sessionExpires ≔ {sid} ⩤ sessionExpires" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i36" org.eventb.core.label="DeleteAccount" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteAccount" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="pw" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="digest" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="confirmed" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="u ↦ digest ∈ passwordHashes" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="pw ↦ digest ∈ VERIFY_PASSWORD" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM4_6" org.eventb.core.predicate="confirmed = TRUE" />
+        <org.eventb.core.action name="i13" org.eventb.core.label="act11" org.eventb.core.assignment="emails ≔ {u} ⩤ emails" />
+        <org.eventb.core.action name="i14" org.eventb.core.label="act12" org.eventb.core.assignment="passwordHashes ≔ {u} ⩤ passwordHashes" />
+        <org.eventb.core.action name="i15" org.eventb.core.label="act13" org.eventb.core.assignment="sessions ≔ sessions ∖ (SESSION_ID × {u})" />
+        <org.eventb.core.action name="i16" org.eventb.core.label="act14" org.eventb.core.assignment="sessionExpires ≔ sessions∼[{u}] ⩤ sessionExpires" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i37" org.eventb.core.label="SaveHouseholdProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveHouseholdProfile" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i38" org.eventb.core.label="SaveMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveMonthlyProfile" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i39" org.eventb.core.label="SaveFutureMonthlyProfile" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveFutureMonthlyProfile" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i40" org.eventb.core.label="AddConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AddConsumption" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i41" org.eventb.core.label="UpdateConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="UpdateConsumption" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i42" org.eventb.core.label="DeleteConsumption" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="DeleteConsumption" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i43" org.eventb.core.label="AdvanceMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AdvanceMonth" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i44" org.eventb.core.label="SaveGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="SaveGoal" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i45" org.eventb.core.label="ReadResourceEmission" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadResourceEmission" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i46" org.eventb.core.label="ReadMissingContext" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadMissingContext" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i47" org.eventb.core.label="ReadIncompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadIncompleteMonth" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i48" org.eventb.core.label="ReadCompleteMonth" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCompleteMonth" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i49" org.eventb.core.label="ReadNoGoal" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoGoal" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i50" org.eventb.core.label="ReadGoalPending" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalPending" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i51" org.eventb.core.label="ReadGoalMet" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalMet" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i52" org.eventb.core.label="ReadGoalExceeded" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadGoalExceeded" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i53" org.eventb.core.label="RecordObservedDay" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RecordObservedDay" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i54" org.eventb.core.label="RemoveObservedDay" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="RemoveObservedDay" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i55" org.eventb.core.label="ReadMissingHDD" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadMissingHDD" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i56" org.eventb.core.label="ReadCompleteHDD" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCompleteHDD" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i57" org.eventb.core.label="AdvanceClock" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="AdvanceClock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i58" org.eventb.core.label="PublishForecast" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="PublishForecast" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i59" org.eventb.core.label="InvalidateForecast" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="InvalidateForecast" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i60" org.eventb.core.label="ReadForecastUnavailable" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadForecastUnavailable" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i61" org.eventb.core.label="ReadForecastAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadForecastAdvice" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i62" org.eventb.core.label="ReadComparison" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i63" org.eventb.core.label="ReadNoComparableHistory" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadNoComparableHistory" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i64" org.eventb.core.label="ReadHouseholdSavings" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHouseholdSavings" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i65" org.eventb.core.label="ReadHighIncreaseAdvice" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHighIncreaseAdvice" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i66" org.eventb.core.label="ReadHDDUnavailable" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDUnavailable" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i67" org.eventb.core.label="ReadHDDComparison" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadHDDComparison" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i68" org.eventb.core.label="ReadCombinedSavings" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="ReadCombinedSavings" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil &gt; clock" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i69" org.eventb.core.label="LoginAdditionalSession" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="mail" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="pw" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="digest" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="u ↦ mail ∈ emails" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="u ↦ digest ∈ passwordHashes" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="pw ∈ LOGIN_PASSWORD" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="pw ↦ digest ∈ VERIFY_PASSWORD" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM4_6" org.eventb.core.predicate="sid ∈ SESSION_ID ∖ issuedSessions" />
+        <org.eventb.core.action name="i12" org.eventb.core.label="act1" org.eventb.core.assignment="sessions ≔ sessions ∪ {sid ↦ u}" />
+        <org.eventb.core.action name="i13" org.eventb.core.label="act2" org.eventb.core.assignment="sessionExpires ≔ sessionExpires ∪ {sid ↦ (clock + SESSION_TTL)}" />
+        <org.eventb.core.action name="i14" org.eventb.core.label="act3" org.eventb.core.assignment="issuedSessions ≔ issuedSessions ∪ {sid}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i70" org.eventb.core.label="LogoutAdditionalSession" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="¬(sessions∼[{u}] = {sid})" />
+        <org.eventb.core.action name="i9" org.eventb.core.label="act1" org.eventb.core.assignment="sessions ≔ {sid} ⩤ sessions" />
+        <org.eventb.core.action name="i10" org.eventb.core.label="act2" org.eventb.core.assignment="sessionExpires ≔ {sid} ⩤ sessionExpires" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i71" org.eventb.core.label="ExpireLastSession" org.eventb.core.extended="true" org.eventb.core.convergence="0">
+        <org.eventb.core.refinesEvent name="i1" org.eventb.core.target="Logout" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="validUntil ≤ clock" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="sessions∼[{u}] = {sid}" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act2" org.eventb.core.assignment="sessions ≔ {sid} ⩤ sessions" />
+        <org.eventb.core.action name="i9" org.eventb.core.label="act3" org.eventb.core.assignment="sessionExpires ≔ {sid} ⩤ sessionExpires" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i72" org.eventb.core.label="ExpireAdditionalSession" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="validUntil ≤ clock" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="¬(sessions∼[{u}] = {sid})" />
+        <org.eventb.core.action name="i9" org.eventb.core.label="act1" org.eventb.core.assignment="sessions ≔ {sid} ⩤ sessions" />
+        <org.eventb.core.action name="i10" org.eventb.core.label="act2" org.eventb.core.assignment="sessionExpires ≔ {sid} ⩤ sessionExpires" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i73" org.eventb.core.label="RenewSession" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i4" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.action name="i8" org.eventb.core.label="act1" org.eventb.core.assignment="sessionExpires ≔ ({sid} ⩤ sessionExpires) ∪ {sid ↦ (clock + SESSION_TTL)}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i74" org.eventb.core.label="RotateSession" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="mail" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="pw" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="digest" />
+        <org.eventb.core.parameter name="i5" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i6" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.parameter name="i7" org.eventb.core.identifier="freshSid" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="u ↦ mail ∈ emails" />
+        <org.eventb.core.guard name="i10" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="u ↦ digest ∈ passwordHashes" />
+        <org.eventb.core.guard name="i11" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="pw ∈ LOGIN_PASSWORD" />
+        <org.eventb.core.guard name="i12" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="pw ↦ digest ∈ VERIFY_PASSWORD" />
+        <org.eventb.core.guard name="i13" org.eventb.core.label="grdM4_6" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i14" org.eventb.core.label="grdM4_7" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i15" org.eventb.core.label="grdM4_8" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i16" org.eventb.core.label="grdM4_9" org.eventb.core.predicate="freshSid ∈ SESSION_ID ∖ issuedSessions" />
+        <org.eventb.core.action name="i17" org.eventb.core.label="act1" org.eventb.core.assignment="sessions ≔ ({sid} ⩤ sessions) ∪ {freshSid ↦ u}" />
+        <org.eventb.core.action name="i18" org.eventb.core.label="act2" org.eventb.core.assignment="sessionExpires ≔ ({sid} ⩤ sessionExpires) ∪ {freshSid ↦ (clock + SESSION_TTL)}" />
+        <org.eventb.core.action name="i19" org.eventb.core.label="act3" org.eventb.core.assignment="issuedSessions ≔ issuedSessions ∪ {freshSid}" />
+    </org.eventb.core.event>
+    <org.eventb.core.event name="i75" org.eventb.core.label="ReadAccount" org.eventb.core.extended="false" org.eventb.core.convergence="0">
+        <org.eventb.core.parameter name="i1" org.eventb.core.identifier="u" />
+        <org.eventb.core.parameter name="i2" org.eventb.core.identifier="mail" />
+        <org.eventb.core.parameter name="i3" org.eventb.core.identifier="sid" />
+        <org.eventb.core.parameter name="i4" org.eventb.core.identifier="validUntil" />
+        <org.eventb.core.guard name="i5" org.eventb.core.label="grdM4_1" org.eventb.core.predicate="u ∈ loggedIn" />
+        <org.eventb.core.guard name="i6" org.eventb.core.label="grdM4_2" org.eventb.core.predicate="sid ↦ u ∈ sessions" />
+        <org.eventb.core.guard name="i7" org.eventb.core.label="grdM4_3" org.eventb.core.predicate="sid ↦ validUntil ∈ sessionExpires" />
+        <org.eventb.core.guard name="i8" org.eventb.core.label="grdM4_4" org.eventb.core.predicate="validUntil &gt; clock" />
+        <org.eventb.core.guard name="i9" org.eventb.core.label="grdM4_5" org.eventb.core.predicate="u ↦ mail ∈ emails" />
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

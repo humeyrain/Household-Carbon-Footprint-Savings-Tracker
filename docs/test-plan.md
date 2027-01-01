@@ -1,3 +1,5 @@
+> Historical planning baseline. For executed evidence and current requirements coverage, see [final-verification.md](final-verification.md). API-03 and SEC-07–10 must be interpreted according to the [implemented API](implemented-api.md): no token endpoint; test missing/invalid custom header, foreign Origin, valid request and old session rejection.
+
 # Household Carbon Footprint & Savings Tracker
 
 # Software Test Plan
