@@ -111,7 +111,7 @@ export async function historicalAdvice(userId: string, query: unknown) {
   }
   return evaluateAdvice(month, context, comparisons, weather);
 }
-export async function forecastAdvice(userId: string) {
+export async function forecastAdvice(userId: string, preview?: ForecastInput & { source: string }) {
   const r = await getPool().query<Context>(
     `SELECT default_has_gas AS "hasGas",default_heating_type AS "heatingType",
  default_gas_includes_heating AS "gasIncludesHeating", default_uses_electric_heater AS "usesElectricHeater",
@@ -119,6 +119,10 @@ export async function forecastAdvice(userId: string) {
  FROM public.households WHERE user_id=$1 AND profile_completed`,
     [userId],
   );
-  const forecast = await getForecast();
-  return evaluateForecast(r.rows[0] ?? null, forecast as ForecastInput);
+  const forecast = preview ?? (await getForecast());
+  return {
+    ...evaluateForecast(r.rows[0] ?? null, forecast as ForecastInput),
+    expiresAt: forecast.expiresAt,
+    source: forecast.source,
+  };
 }

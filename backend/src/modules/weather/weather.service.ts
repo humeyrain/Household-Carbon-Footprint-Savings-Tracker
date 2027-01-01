@@ -1,3 +1,4 @@
+import { readArchive, savedArchive } from "./archive-preview";
 import { getPool } from "../../db/pool";
 import { z } from "zod";
 import { getDaysInMonth } from "../../utils/calendar";
@@ -31,7 +32,10 @@ async function guarded<T>(key: string, fn: () => Promise<T>): Promise<T | null> 
   try {
     return await task;
   } catch (error) {
-    failures.set(key, Date.now() + 5 * 60 * 1000);
+    const transient =
+      key.startsWith("forecast:") &&
+      !(error instanceof Error && error.message === "WEATHER_PROVIDER_429");
+    failures.set(key, Date.now() + (transient ? 30000 : 300000));
     throw error;
   } finally {
     jobs.delete(key);
@@ -54,7 +58,7 @@ async function fetchWeather(endpoint: string, query: Record<string, string>) {
     signal: AbortSignal.timeout(9000),
     headers: { Accept: "application/json" },
   });
-  if (!response.ok) throw new Error("WEATHER_PROVIDER_STATUS");
+  if (!response.ok) throw new Error("WEATHER_PROVIDER_" + response.status);
   return response.json() as Promise<unknown>;
 }
 async function locationId(): Promise<string> {
@@ -236,6 +240,28 @@ export async function getMonthlyWeather(query: unknown) {
       }
     : empty;
 }
+export function forecastExpiry(fetched: Date) {
+  const midnight = Date.parse(shiftDay(localToday(fetched), 1) + "T00:00:00+03:00");
+  return new Date(Math.min(fetched.getTime() + 3 * 3600000, midnight));
+}
+
+function forecastWarning(stage: string, error: unknown) {
+  const detail = error instanceof Error ? error : null;
+  const code = String(
+    (error as { code?: unknown } | null)?.code ??
+      (detail?.cause as { code?: unknown } | undefined)?.code ??
+      "",
+  );
+  const reason = /^(WEATHER|FORECAST)_[A-Z0-9_]+$/.test(detail?.message ?? "")
+    ? detail!.message
+    : /^[A-Z0-9_]{3,30}$/.test(code)
+      ? code
+      : detail?.name === "TimeoutError"
+        ? "TIMEOUT"
+        : "UNKNOWN";
+  console.warn("forecast_refresh", stage, reason);
+}
+
 export async function getForecast() {
   const id = await locationId(),
     today = localToday();
@@ -252,39 +278,59 @@ export async function getForecast() {
         [id],
       )
     ).rows[0];
-  let row = await read();
+  const readSafe = async () => {
+    try {
+      return await read();
+    } catch (error) {
+      forecastWarning("read", error);
+      return null;
+    }
+  };
+  let row = await readSafe();
   const valid = (r: any) =>
-    r && new Date(r.expiresAt).getTime() > Date.now() && r.payload?.days?.[0]?.date === today;
+    r &&
+    new Date(r.expiresAt).getTime() > Date.now() &&
+    r.payload?.days?.[0]?.date === localToday() &&
+    r.payload.days.length === 3 &&
+    r.payload.hours?.length === 72;
   if (!valid(row)) {
     try {
-      await guarded("forecast", async () => {
+      const fresh = await guarded("forecast:" + today, async () => {
         const raw = await fetchWeather("https://api.open-meteo.com/v1/forecast", {
           forecast_days: "3",
           current: "temperature_2m,precipitation,wind_speed_10m",
           hourly: "temperature_2m,precipitation,rain,snowfall,wind_speed_10m",
         });
-        const data = parseForecast(raw, today);
+        const data = parseForecast(raw, localToday());
         const fetched = new Date(),
-          expires = new Date(fetched.getTime() + 3 * 3600000);
-        await getPool().query(
-          `INSERT INTO public.weather_forecast_cache(location_id,payload,source,fetched_at,expires_at,forecast_start,forecast_end)
+          expires = forecastExpiry(fetched);
+        const start = data.days[0].date;
+        if (start !== localToday(fetched)) throw new Error("FORECAST_DAY_CHANGED");
+        try {
+          await getPool().query(
+            `INSERT INTO public.weather_forecast_cache(location_id,payload,source,fetched_at,expires_at,forecast_start,forecast_end)
      VALUES($1,$2::jsonb,'Open-Meteo',$3,$4,$5::timestamptz,$6::timestamptz)
      ON CONFLICT(location_id) DO UPDATE SET payload=EXCLUDED.payload,source=EXCLUDED.source,fetched_at=EXCLUDED.fetched_at,
      expires_at=EXCLUDED.expires_at,forecast_start=EXCLUDED.forecast_start,forecast_end=EXCLUDED.forecast_end
      WHERE public.weather_forecast_cache.fetched_at<=EXCLUDED.fetched_at`,
-          [
-            id,
-            JSON.stringify(data),
-            fetched,
-            expires,
-            today + "T00:00:00+03:00",
-            shiftDay(today, 3) + "T00:00:00+03:00",
-          ],
-        );
+            [
+              id,
+              JSON.stringify(data),
+              fetched,
+              expires,
+              start + "T00:00:00+03:00",
+              shiftDay(start, 3) + "T00:00:00+03:00",
+            ],
+          );
+        } catch (error) {
+          forecastWarning("write", error);
+        }
+        return { payload: data, fetchedAt: fetched, expiresAt: expires };
       });
-      row = await read();
-    } catch {
-      /* do not return expired forecast as valid */
+      row = fresh ?? (await readSafe()) ?? row;
+    } catch (error) {
+      forecastWarning("fetch_or_parse", error);
+      row = (await readSafe()) ?? row;
     }
   }
   if (!valid(row))
@@ -306,4 +352,27 @@ export async function getForecast() {
     hours: row.payload.hours,
     current: row.payload.current,
   };
+}
+
+// Only the weather page requests this view. Decisions use getMonthlyWeather directly.
+export async function monthlyView(query: unknown) {
+  const data = await getMonthlyWeather(query);
+  const month: string = data.month;
+  const today = localToday();
+  if (data.isComplete || month >= today.slice(0, 7) || month < "1940-01") return { ...data, today };
+  let preview = savedArchive(month);
+  if (!preview) {
+    try {
+      preview = await guarded("preview:" + month, async () => {
+        const raw = await fetchWeather("https://archive-api.open-meteo.com/v1/archive", {
+          start_date: month + "-01",
+          end_date: month + "-" + getDaysInMonth(month),
+        });
+        return readArchive(month, raw, new Date().toISOString(), false);
+      });
+    } catch {
+      /* Preserve ERA5 coverage when the secondary archive is incomplete. */
+    }
+  }
+  return { ...data, today, preview };
 }

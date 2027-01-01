@@ -88,6 +88,37 @@ const advice: Recommendation = {
 beforeEach(() => vi.resetAllMocks());
 afterEach(cleanup);
 describe("Weather and advice views", () => {
+  it("shows a separate verified archive without treating ERA5 as complete", async () => {
+    vi.mocked(getMonthlyWeather).mockResolvedValueOnce({
+      ...monthly,
+      month: "2026-12",
+      availableDays: 27,
+      preview: {
+        ...monthly,
+        month: "2026-12",
+        isComplete: true,
+        availableDays: 31,
+        totalHdd: "713.10",
+        saved: true,
+        sourceDataset: "Best Match",
+      },
+    });
+    render(<MonthlyWeatherPanel month="2026-12" />);
+    expect(await screen.findByText("713,10 °C·gün")).toBeTruthy();
+    expect(screen.getByText(/27\/31/)).toBeTruthy();
+  });
+  it("avoids empty metrics on January first", async () => {
+    vi.mocked(getMonthlyWeather).mockResolvedValueOnce({
+      ...monthly,
+      month: "2027-01",
+      today: "2027-01-01",
+      availableDays: 0,
+      availability: "UNAVAILABLE",
+    });
+    render(<MonthlyWeatherPanel month="2027-01" />);
+    expect(await screen.findByText(/Ayın ilk günü/)).toBeTruthy();
+    expect(screen.queryByText("Toplam kar")).toBeNull();
+  });
   it("shows partial coverage without replacing missing HDD by zero", async () => {
     vi.mocked(getMonthlyWeather).mockResolvedValue(monthly);
     render(<MonthlyWeatherPanel month="2026-01" />);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type QueryState<T> =
   | { status: "loading" }
@@ -27,9 +27,33 @@ export function useReportQuery<T>(loader: () => Promise<T>) {
     };
   }, [loader, attempt]);
 
-  function retry() {
+  const retry = useCallback(() => {
     setResult({ status: "loading" });
     setAttempt((value) => value + 1);
-  }
+  }, []);
   return { result, retry };
+}
+
+// Refresh only the open panel. Retry unavailable forecasts once a minute while visible.
+export function useForecastQuery<T extends { expiresAt?: string | null }>(
+  loader: () => Promise<T>,
+) {
+  const query = useReportQuery(loader);
+  const { result, retry } = query;
+  useEffect(() => {
+    if (result.status !== "ready") return;
+    const expiry = Date.parse(result.data.expiresAt ?? "");
+    const now = Date.now();
+    const due = expiry > now ? expiry : now + 60000;
+    const refresh = () => {
+      if (!document.hidden && Date.now() >= due) retry();
+    };
+    const timer = window.setTimeout(refresh, due - now + 100);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [result, retry]);
+  return query;
 }

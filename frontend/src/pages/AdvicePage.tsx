@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { getForecastAdvice, getHistoricalAdvice } from "../services/weatherAdviceApi";
 import type { Decision, Recommendation } from "../services/weatherAdviceApi";
-import { useReportQuery } from "../hooks/useReportQuery";
+import { useReportQuery, useForecastQuery } from "../hooks/useReportQuery";
 import { currentErzurumMonth, isAllowedMonth } from "../utils/period";
 import {
   baselineLabels,
@@ -28,7 +28,13 @@ const groupNames = {
   FORECAST: "Tahmine dayalı öneri",
 };
 const priorities: Record<number, string> = { 1: "Yüksek", 2: "Orta", 3: "Normal" };
-function RecommendationCard({ item }: { item: Recommendation }) {
+function RecommendationCard({
+  item,
+  hideReason = false,
+}: {
+  item: Recommendation;
+  hideReason?: boolean;
+}) {
   return (
     <article className="carbon-card advice-card">
       <div className="carbon-card-heading">
@@ -39,9 +45,11 @@ function RecommendationCard({ item }: { item: Recommendation }) {
         {groupNames[item.recommendationGroup]} · {item.relevantPeriod}
       </p>
       <p>{item.description}</p>
-      <p>
-        <strong>Neden?</strong> {item.reason}
-      </p>
+      {!hideReason && (
+        <p>
+          <strong>Neden?</strong> {item.reason}
+        </p>
+      )}
       {item.validUntil && <p>Geçerlilik sonu: {localTimestamp(item.validUntil)}</p>}
 
       <AppliedButton item={item} />
@@ -97,17 +105,6 @@ function DecisionList({
           ) : null}
         </article>
       ))}
-      {items.length > 0 && (
-        <details className="carbon-details">
-          <summary>Teknik ayrıntılar</summary>
-          {items.map((item) => (
-            <p key={item.recommendationGroup + ":" + item.recommendationId}>
-              {item.title} · Kural {item.triggeringRuleIds.join(", ")} · {item.ruleSetVersion} ·
-              Referans {item.sourceReference}
-            </p>
-          ))}
-        </details>
-      )}
     </details>
   );
 }
@@ -115,6 +112,10 @@ function HistoricalSection({ month }: { month: string }) {
   const [refresh, setRefresh] = useState(false);
   const loader = useCallback(() => getHistoricalAdvice(month, refresh), [month, refresh]);
   const { result, retry } = useReportQuery(loader);
+  const missingProfile =
+    result.status === "ready" &&
+    result.data.recommendations.length > 0 &&
+    result.data.recommendations.every((i) => i.reason === "Aylık hane profili eksik.");
   // Remount is controlled by the parent when the selected month changes.
   return (
     <>
@@ -157,10 +158,17 @@ function HistoricalSection({ month }: { month: string }) {
               Bu dönem için gösterilecek öneri yok. Tüketim ve hane kayıtlarını kontrol edin.
             </p>
           )}
+          {missingProfile && (
+            <p className="carbon-notice">
+              Bu ay için hane profili eksik. Genel öneriler gösteriliyor.{" "}
+              <Link to={"/household?month=" + month}>Aylık profili tamamla</Link>
+            </p>
+          )}
           <div className="carbon-resource-grid advice-grid">
             {result.data.recommendations.map((item) => (
               <RecommendationCard
                 key={item.recommendationGroup + ":" + item.recommendationId}
+                hideReason={missingProfile}
                 item={item}
               />
             ))}
@@ -172,7 +180,7 @@ function HistoricalSection({ month }: { month: string }) {
   );
 }
 export function ForecastAdvicePanel() {
-  const { result, retry } = useReportQuery(getForecastAdvice);
+  const { result, retry } = useForecastQuery(getForecastAdvice);
   const now = useClock();
   const valid =
     result.status === "ready" && ["AVAILABLE", "PARTIAL"].includes(result.data.availability);
@@ -195,8 +203,12 @@ export function ForecastAdvicePanel() {
       )}
       {result.status === "ready" && (
         <>
-          <p>{availabilityLabels[result.data.availability]}</p>
-          {!items.length && (
+          <p>
+            {availabilityLabels[result.data.availability]}
+            {result.data.source && " · " + result.data.source}
+          </p>
+          {!valid && <p>Güncel tahmin alınamadı. Bir dakika içinde yeniden deneyeceğiz.</p>}
+          {valid && !items.length && (
             <p>
               Güncel ve geçerli bir tahmin önerisi bulunmuyor. Süresi dolan öneriler gösterilmez.
             </p>
