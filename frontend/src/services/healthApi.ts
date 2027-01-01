@@ -5,10 +5,7 @@ interface HealthResponse {
   };
 }
 
-async function checkHealth(
-  endpoint: string,
-  expectedStatus: string
-): Promise<boolean> {
+async function checkHealth(endpoint: string, expectedStatus: string): Promise<boolean> {
   try {
     const response = await fetch(endpoint, {
       method: "GET",
@@ -20,13 +17,9 @@ async function checkHealth(
       return false;
     }
 
-    const result: HealthResponse =
-      await response.json();
+    const result: HealthResponse = await response.json();
 
-    return (
-      result.success === true &&
-      result.data?.status === expectedStatus
-    );
+    return result.success === true && result.data?.status === expectedStatus;
   } catch {
     return false;
   }

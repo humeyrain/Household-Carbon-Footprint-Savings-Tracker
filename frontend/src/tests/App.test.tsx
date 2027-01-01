@@ -1,18 +1,8 @@
 // @vitest-environment jsdom
 
-import {
-  describe,
-  it,
-  expect,
-  vi,
-  afterEach,
-} from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 
-import {
-  render,
-  screen,
-  cleanup,
-} from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom/vitest";
@@ -31,7 +21,7 @@ describe("System connection screen", () => {
     expect(
       screen.getByRole("heading", {
         name: "Sistem Bağlantı Kontrolü",
-      })
+      }),
     ).toBeInTheDocument();
   });
 
@@ -53,7 +43,7 @@ describe("System connection screen", () => {
             success: true,
             data: { status: "READY" },
           }),
-        })
+        }),
     );
 
     render(<App />);
@@ -63,13 +53,11 @@ describe("System connection screen", () => {
     await user.click(
       screen.getByRole("button", {
         name: "Bağlantıları Kontrol Et",
-      })
+      }),
     );
 
     expect(
-      await screen.findByText(
-        "Üç katman arasındaki temel bağlantılar başarıyla doğrulandı."
-      )
+      await screen.findByText("Üç katman arasındaki temel bağlantılar başarıyla doğrulandı."),
     ).toBeInTheDocument();
   });
 });

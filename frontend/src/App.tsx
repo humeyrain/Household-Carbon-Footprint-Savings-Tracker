@@ -1,20 +1,11 @@
 import { useState } from "react";
-import {
-  checkBackend,
-  checkDatabase,
-} from "./services/healthApi";
+import { checkBackend, checkDatabase } from "./services/healthApi";
 
 import "./App.css";
 
-type ConnectionStatus =
-  | "idle"
-  | "checking"
-  | "connected"
-  | "disconnected";
+type ConnectionStatus = "idle" | "checking" | "connected" | "disconnected";
 
-function getStatusText(
-  status: ConnectionStatus
-): string {
+function getStatusText(status: ConnectionStatus): string {
   switch (status) {
     case "connected":
       return "Bağlı";
@@ -28,11 +19,9 @@ function getStatusText(
 }
 
 function App() {
-  const [backendStatus, setBackendStatus] =
-    useState<ConnectionStatus>("idle");
+  const [backendStatus, setBackendStatus] = useState<ConnectionStatus>("idle");
 
-  const [databaseStatus, setDatabaseStatus] =
-    useState<ConnectionStatus>("idle");
+  const [databaseStatus, setDatabaseStatus] = useState<ConnectionStatus>("idle");
 
   const [loading, setLoading] = useState(false);
 
@@ -43,24 +32,14 @@ function App() {
     setDatabaseStatus("checking");
 
     try {
-      const backendConnected =
-        await checkBackend();
+      const backendConnected = await checkBackend();
 
-      setBackendStatus(
-        backendConnected
-          ? "connected"
-          : "disconnected"
-      );
+      setBackendStatus(backendConnected ? "connected" : "disconnected");
 
       if (backendConnected) {
-        const databaseConnected =
-          await checkDatabase();
+        const databaseConnected = await checkDatabase();
 
-        setDatabaseStatus(
-          databaseConnected
-            ? "connected"
-            : "disconnected"
-        );
+        setDatabaseStatus(databaseConnected ? "connected" : "disconnected");
       } else {
         setDatabaseStatus("idle");
       }
@@ -69,9 +48,7 @@ function App() {
     }
   }
 
-  const allConnected =
-    backendStatus === "connected" &&
-    databaseStatus === "connected";
+  const allConnected = backendStatus === "connected" && databaseStatus === "connected";
 
   return (
     <div className="app">
@@ -84,30 +61,20 @@ function App() {
       </header>
 
       <main className="main-content">
-        <p className="eyebrow">
-          GELİŞTİRME ORTAMI
-        </p>
+        <p className="eyebrow">GELİŞTİRME ORTAMI</p>
 
         <h2>Sistem Bağlantı Kontrolü</h2>
 
-        <p className="description">
-          Household Carbon Footprint &amp;
-          Savings Tracker
-        </p>
+        <p className="description">Household Carbon Footprint &amp; Savings Tracker</p>
 
-        <section
-          className="status-list"
-          aria-live="polite"
-        >
+        <section className="status-list" aria-live="polite">
           <article className="status-card">
             <div>
               <h3>Frontend</h3>
               <p>React + TypeScript + Vite</p>
             </div>
 
-            <span className="status connected">
-              Bağlı
-            </span>
+            <span className="status connected">Bağlı</span>
           </article>
 
           <article className="status-card">
@@ -116,11 +83,7 @@ function App() {
               <p>Node.js + Express</p>
             </div>
 
-            <span
-              className={`status ${backendStatus}`}
-            >
-              {getStatusText(backendStatus)}
-            </span>
+            <span className={`status ${backendStatus}`}>{getStatusText(backendStatus)}</span>
           </article>
 
           <article className="status-card">
@@ -129,37 +92,21 @@ function App() {
               <p>PostgreSQL</p>
             </div>
 
-            <span
-              className={`status ${databaseStatus}`}
-            >
-              {getStatusText(databaseStatus)}
-            </span>
+            <span className={`status ${databaseStatus}`}>{getStatusText(databaseStatus)}</span>
           </article>
         </section>
 
-        <button
-          className="check-button"
-          onClick={handleCheckConnections}
-          disabled={loading}
-        >
-          {loading
-            ? "Kontrol ediliyor..."
-            : "Bağlantıları Kontrol Et"}
+        <button className="check-button" onClick={handleCheckConnections} disabled={loading}>
+          {loading ? "Kontrol ediliyor..." : "Bağlantıları Kontrol Et"}
         </button>
 
         {allConnected && (
-          <div
-            className="success-message"
-            role="status"
-          >
-            Üç katman arasındaki temel bağlantılar
-            başarıyla doğrulandı.
+          <div className="success-message" role="status">
+            Üç katman arasındaki temel bağlantılar başarıyla doğrulandı.
           </div>
         )}
 
-        <footer>
-          Three-Tier Architecture · Modular Monolith
-        </footer>
+        <footer>Three-Tier Architecture · Modular Monolith</footer>
       </main>
     </div>
   );
