@@ -1,8 +1,6 @@
 import { getPool } from "../../db/pool";
 
-import {
-  householdProfileSchema,
-} from "./household.validation";
+import { householdProfileSchema } from "./household.validation";
 
 const profileColumns = `
   id,
@@ -16,14 +14,12 @@ const profileColumns = `
   profile_completed AS "profileCompleted"
 `;
 
-export async function getHouseholdProfile(
-  userId: string
-) {
+export async function getHouseholdProfile(userId: string) {
   const result = await getPool().query(
     `SELECT ${profileColumns}
      FROM public.households
      WHERE user_id = $1`,
-    [userId]
+    [userId],
   );
 
   if (!result.rows[0]) {
@@ -33,12 +29,8 @@ export async function getHouseholdProfile(
   return result.rows[0];
 }
 
-export async function updateHouseholdProfile(
-  userId: string,
-  input: unknown
-) {
-  const profile =
-    householdProfileSchema.parse(input);
+export async function updateHouseholdProfile(userId: string, input: unknown) {
+  const profile = householdProfileSchema.parse(input);
 
   const result = await getPool().query(
     `UPDATE public.households
@@ -62,7 +54,7 @@ export async function updateHouseholdProfile(
       profile.usesElectricHeater,
       profile.usesAirConditioner,
       profile.hasGarden,
-    ]
+    ],
   );
 
   if (!result.rows[0]) {

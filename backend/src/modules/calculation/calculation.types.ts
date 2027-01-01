@@ -1,7 +1,4 @@
-export type ResourceType =
-  | "ELECTRICITY"
-  | "NATURAL_GAS"
-  | "WATER";
+export type ResourceType = "ELECTRICITY" | "NATURAL_GAS" | "WATER";
 
 export interface ConsumptionInput {
   resourceType: ResourceType;

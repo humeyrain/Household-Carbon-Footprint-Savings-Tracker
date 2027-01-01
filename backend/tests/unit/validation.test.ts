@@ -1,20 +1,10 @@
-import {
-  describe,
-  it,
-  expect,
-} from "vitest";
+import { describe, it, expect } from "vitest";
 
-import {
-  householdProfileSchema,
-} from "../../src/modules/household/household.validation";
+import { householdProfileSchema } from "../../src/modules/household/household.validation";
 
-import {
-  consumptionSchema,
-} from "../../src/modules/consumption/consumption.validation";
+import { consumptionSchema } from "../../src/modules/consumption/consumption.validation";
 
-import {
-  goalSchema,
-} from "../../src/modules/goals/goal.validation";
+import { goalSchema } from "../../src/modules/goals/goal.validation";
 
 import {
   getCurrentMonth,
@@ -36,9 +26,7 @@ describe("Household validation", () => {
   };
 
   it("accepts a valid household", () => {
-    expect(
-      householdProfileSchema.safeParse(validProfile).success
-    ).toBe(true);
+    expect(householdProfileSchema.safeParse(validProfile).success).toBe(true);
   });
 
   it("rejects zero household members", () => {
@@ -46,7 +34,7 @@ describe("Household validation", () => {
       householdProfileSchema.safeParse({
         ...validProfile,
         members: 0,
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -55,7 +43,7 @@ describe("Household validation", () => {
       householdProfileSchema.safeParse({
         ...validProfile,
         members: 31,
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -64,7 +52,7 @@ describe("Household validation", () => {
       householdProfileSchema.safeParse({
         ...validProfile,
         hasGas: false,
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -75,7 +63,7 @@ describe("Household validation", () => {
         hasGas: false,
         heatingType: "CENTRAL",
         gasIncludesHeating: false,
-      }).success
+      }).success,
     ).toBe(true);
   });
 });
@@ -98,41 +86,23 @@ describe("Calendar utilities", () => {
   });
 
   it("rejects invalid months", () => {
-    expect(() =>
-      getDaysInMonth("2026-13")
-    ).toThrow("INVALID_MONTH");
+    expect(() => getDaysInMonth("2026-13")).toThrow("INVALID_MONTH");
   });
 
   it("converts a month for PostgreSQL", () => {
-    expect(
-      toDatabaseMonth("2026-11")
-    ).toBe("2026-11-01");
+    expect(toDatabaseMonth("2026-11")).toBe("2026-11-01");
   });
 
   it("uses Istanbul timezone at month boundary", () => {
-    expect(
-      getCurrentMonth(
-        new Date("2026-11-30T22:00:00Z")
-      )
-    ).toBe("2026-12");
+    expect(getCurrentMonth(new Date("2026-11-30T22:00:00Z"))).toBe("2026-12");
   });
 
   it("detects a closed month", () => {
-    expect(
-      isClosedMonth(
-        "2026-11",
-        new Date("2026-12-15T12:00:00Z")
-      )
-    ).toBe(true);
+    expect(isClosedMonth("2026-11", new Date("2026-12-15T12:00:00Z"))).toBe(true);
   });
 
   it("detects a future month", () => {
-    expect(
-      isFutureMonth(
-        "2027-01",
-        new Date("2026-12-15T12:00:00Z")
-      )
-    ).toBe(true);
+    expect(isFutureMonth("2027-01", new Date("2026-12-15T12:00:00Z"))).toBe(true);
   });
 });
 
@@ -144,9 +114,7 @@ describe("Consumption validation", () => {
   };
 
   it("accepts valid consumption", () => {
-    expect(
-      consumptionSchema.safeParse(validRecord).success
-    ).toBe(true);
+    expect(consumptionSchema.safeParse(validRecord).success).toBe(true);
   });
 
   it("accepts zero consumption", () => {
@@ -154,7 +122,7 @@ describe("Consumption validation", () => {
       consumptionSchema.safeParse({
         ...validRecord,
         quantity: "0",
-      }).success
+      }).success,
     ).toBe(true);
   });
 
@@ -163,7 +131,7 @@ describe("Consumption validation", () => {
       consumptionSchema.safeParse({
         ...validRecord,
         quantity: "-5",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -172,7 +140,7 @@ describe("Consumption validation", () => {
       consumptionSchema.safeParse({
         ...validRecord,
         quantity: "10.1234",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -181,7 +149,7 @@ describe("Consumption validation", () => {
       consumptionSchema.safeParse({
         ...validRecord,
         resourceType: "PETROL",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -190,7 +158,7 @@ describe("Consumption validation", () => {
       consumptionSchema.safeParse({
         ...validRecord,
         month: "9999-12",
-      }).success
+      }).success,
     ).toBe(false);
   });
 });
@@ -202,9 +170,7 @@ describe("Goal validation", () => {
   };
 
   it("accepts a positive goal", () => {
-    expect(
-      goalSchema.safeParse(validGoal).success
-    ).toBe(true);
+    expect(goalSchema.safeParse(validGoal).success).toBe(true);
   });
 
   it("rejects a zero goal", () => {
@@ -212,7 +178,7 @@ describe("Goal validation", () => {
       goalSchema.safeParse({
         ...validGoal,
         targetKgCo2e: "0",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -221,7 +187,7 @@ describe("Goal validation", () => {
       goalSchema.safeParse({
         ...validGoal,
         targetKgCo2e: "-10",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -230,7 +196,7 @@ describe("Goal validation", () => {
       goalSchema.safeParse({
         ...validGoal,
         month: "2000-01",
-      }).success
+      }).success,
     ).toBe(false);
   });
 
@@ -239,7 +205,7 @@ describe("Goal validation", () => {
       goalSchema.safeParse({
         ...validGoal,
         targetKgCo2e: "100.1234",
-      }).success
+      }).success,
     ).toBe(false);
   });
 });
