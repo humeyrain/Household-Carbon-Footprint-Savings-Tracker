@@ -1,3 +1,13 @@
+# 1 Ocak 2027 · Hava tahmini güncellemesi
+
+Yerel PostgreSQL test veritabanı ve canlı Open-Meteo ile 161 sunucu ve 161 arayüz testi geçti. Arayüz lint kontrolü ve iki derleme başarılı oldu. 29 Aralık sonuçları önceki sürüme aittir.
+
+Render isteği HTTP 429 aldığında, geçerli tahmin yoksa tarayıcı Erzurum merkezinin sabit koordinatlarıyla Open-Meteo'ya başvurur. Tarayıcı üzerinden gelen veriler sunucuda kontrol edilir ve sadece o isteğin yanıtında kullanılır. Ortak veritabanına yazılmaz. Tarayıcı sağlayıcıya bağlanırken kullanıcının IP adresi sağlayıcı tarafından görülebilir. Profil, parola ve uygulama çerezleri sağlayıcıya gönderilmez.
+
+Yayın denemesinde 1–3 Ocak için 3 gün, 72 saat ve örnek haneye yönelik 4 öneri doğrulandı. Öneri sayısı koşullara bağlıdır. Yerel Chromium testinde ana sunucu yanıtı süresi geçmiş olarak canlandırıldı ve gerçek sağlayıcı yanıtı test aracından tarayıcıya aktarıldı. Açık panel tahminin süresi dolduğunda yeni veri ister. İnternet veya sağlayıcı erişilemezse eski tahmin ve önerileri gizler. Açık panel geçersiz sonuçtan sonra bir dakika içinde yeniden dener. Yayın deposu sürümü ecbe2f6. Bu yerel pakette Windows başlatıcısı değişmedi.
+
+---
+
 # Son doğrulama · 29 Aralık 2026
 
 **Kapsam** — Yerel ders sunumu için paketlenen sürüm. Linux ortamında Node.js 24.24.0, PostgreSQL 19.0, Vite 8.4.1, Vitest 5.1.2 ve Chromium kullanıldı. Uygulama ve test veritabanları bu çalışma için ayrı oluşturuldu. Öğrencinin bilgisayarına veya GitHub deposuna yazılmadı.
@@ -62,7 +72,7 @@ V8 ile birim testlerinin yüklediği dosyalarda toplam satır kapsamı %91,51 ve
 | NFR-08 | Modüler sunucu klasörleri, tip denetimi, kod biçimi ve doküman incelemesi |
 | NFR-09–10 | İşlemler, silme, veri yalıtımı ve ortak referansların korunması. Tüm arıza türleri simüle edilmedi. |
 | NFR-11 | Hava sağlayıcısı cevapları, eksik veri ve normal raporda dış istek olmaması |
-| NFR-12 | Yerel oturum ve istek testleri. Gerçek HTTPS dağıtımı ayrıca doğrulanmalı. |
+| NFR-12 | Yerel oturum ve istek testleri. Yayın denemesi aşağıda kayıtlıdır. |
 
 İlk test planında 29 işlem öngörülmüştü. API-03 için ayrı /auth/csrf yolu uygulanmadı. Durum değiştiren isteklerde özel X-Carbon-Request başlığı zorunludur ve Origin mevcutsa izin verilen kökenle eşleştirilir. [Güncel sözleşme](implemented-api.md) geçerlidir. Bu tablo planın her manuel senaryosunun tek tek uygulandığı anlamına gelmez.
 

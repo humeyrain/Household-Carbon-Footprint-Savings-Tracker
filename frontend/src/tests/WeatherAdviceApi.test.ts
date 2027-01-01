@@ -54,3 +54,30 @@ describe("Weather and advice API", () => {
     expect(validUntil("2026-01-01T12:01:00Z", now)).toBe(true);
   });
 });
+it("uses a credential-free fallback only for unavailable data and requests private advice", async () => {
+  const response = (data: unknown) => new Response(JSON.stringify({ success: true, data }));
+  const mock = vi
+    .fn()
+    .mockResolvedValueOnce(response({ availability: "EXPIRED" }))
+    .mockResolvedValueOnce(new Response('{"daily":{}}'))
+    .mockResolvedValueOnce(response({ availability: "AVAILABLE", recommendations: [] }));
+  vi.stubGlobal("fetch", mock);
+  expect((await getForecastAdvice()).availability).toBe("AVAILABLE");
+  expect(mock.mock.calls[1][0]).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/forecast\?/);
+  expect(mock.mock.calls[1][1]).toMatchObject({
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+  });
+  expect(mock.mock.calls[2][0]).toBe("/api/weather/forecast/preview?view=advice");
+  expect(mock.mock.calls[2][1].body).toBe('{"daily":{}}');
+});
+it("keeps expired data unavailable when provider fails", async () => {
+  const mock = vi
+    .fn()
+    .mockResolvedValueOnce(
+      new Response('{"success":true,"data":{"availability":"EXPIRED","days":[]}}'),
+    )
+    .mockRejectedValueOnce(new Error("offline"));
+  vi.stubGlobal("fetch", mock);
+  expect(await getForecast()).toEqual({ availability: "EXPIRED", days: [] });
+});

@@ -21,6 +21,7 @@ This document takes precedence over the provisional API design for the current l
 | PUT | /goals/:month | targetKgCo2e as decimal string |
 | GET | /weather/monthly | month |
 | GET | /weather/forecast | Three-day regional forecast |
+| POST | /weather/forecast/preview?view=weather or advice | Authenticated, temporary browser forecast. Requires JSON and X-Carbon-Request. Never writes the shared forecast cache. Invalid data returns 422. |
 | GET | /advice | month; optional weather refresh |
 | GET | /advice/forecast | Current forecast-based advice |
 | GET | /reference/emission-factors | Optional id/version; public reference |

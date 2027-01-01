@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { getForecast, getMonthlyWeather } from "../services/weatherAdviceApi";
-import { useReportQuery } from "../hooks/useReportQuery";
+import { useReportQuery, useForecastQuery } from "../hooks/useReportQuery";
 import {
   availabilityLabels,
   localTimestamp,
@@ -45,79 +45,112 @@ export function MonthlyWeatherPanel({ month }: { month: string }) {
       </section>
     );
   const data = result.data;
+  const preview =
+    !data.isComplete && data.preview?.isComplete && data.preview.month === data.month
+      ? data.preview
+      : null;
+  const view = preview ?? data;
+  const current = data.today?.slice(0, 7) === data.month;
+  const firstDay = current && data.today?.endsWith("-01");
   return (
     <section className="carbon-card">
       <div className="carbon-card-heading">
         <h3>Aylık meteorolojik veriler</h3>
-        <span className="carbon-pill">{availabilityLabels[data.availability]}</span>
+        <span className="carbon-pill">
+          {preview
+            ? "Tam arşiv özeti"
+            : firstDay
+              ? "Ay başladı"
+              : availabilityLabels[data.availability]}
+        </span>
       </div>
       <p>
-        {data.location.cityName} merkez · {data.month} · {data.availableDays}/{data.expectedDays}{" "}
+        {data.location.cityName} merkez · {data.month} · {view.availableDays}/{view.expectedDays}{" "}
         gün
       </p>
-      {!data.isComplete && (
-        <p className="carbon-warning">
-          Ayın tüm verileri mevcut değil. Eksik günler sıfır kabul edilmez. Tarihsel veri
-          sağlayıcısında yayın gecikmesi olabilir.
+      {preview ? (
+        <p className="carbon-notice">
+          Bu özet <a href="https://open-meteo.com/">Open-Meteo</a> Best Match arşivinden hesaplandı.
+          Karşılaştırmalarda kullanılan ERA5 verisi henüz tamamlanmadı ({data.availableDays}/
+          {data.expectedDays} gün). Bu özet karşılaştırmalara dahil edilmez.
         </p>
+      ) : (
+        !data.isComplete && (
+          <p className="carbon-warning">
+            {firstDay
+              ? "Ayın ilk günü henüz tamamlanmadı. Geçmiş veriler yaklaşık beş gün gecikmeyle yayımlanır. Güncel koşulları aşağıda görebilirsiniz."
+              : current
+                ? "Ay devam ediyor. ERA5 arşivi yaklaşık beş gün geriden gelir. Aylık sonuçlar veriler tamamlanınca gösterilir."
+                : "Arşiv verileri eksik veya sağlayıcıya ulaşılamıyor. Eksik günler sıfır sayılmaz. Daha sonra yeniden deneyin."}
+          </p>
+        )
       )}
-      <div className="carbon-kpi-grid">
-        <article className="carbon-comparison-value">
-          <span>Ortalama sıcaklık</span>
-          <strong>{metric(data.averageTemperature, "°C")}</strong>
-        </article>
-        <article className="carbon-comparison-value">
-          <span>Isıtma derece-gün (HDD)</span>
-          <strong>{metric(data.totalHdd, "°C·gün")}</strong>
-        </article>
-        <article className="carbon-comparison-value">
-          <span>Toplam yağış</span>
-          <strong>{metric(data.totalPrecipitationMm, "mm")}</strong>
-        </article>
-        <article className="carbon-comparison-value">
-          <span>Toplam kar</span>
-          <strong>{metric(data.totalSnowfallCm, "cm")}</strong>
-        </article>
-      </div>
-      <dl className="carbon-metrics">
-        <div>
-          <dt>En düşük / en yüksek sıcaklık</dt>
-          <dd>
-            {metric(data.minimumTemperature, "°C")} / {metric(data.maximumTemperature, "°C")}
-          </dd>
-        </div>
-        <div>
-          <dt>Toplam yağmur</dt>
-          <dd>{metric(data.totalRainfallMm, "mm")}</dd>
-        </div>
-        <div>
-          <dt>Karlı / donlu gün</dt>
-          <dd>
-            {metric(data.snowfallDays, "gün", 0)} / {metric(data.frostDays, "gün", 0)}
-          </dd>
-        </div>
-        <div>
-          <dt>Ortalama günlük en yüksek rüzgâr</dt>
-          <dd>{metric(data.averageDailyMaxWindKmh, "km/sa")}</dd>
-        </div>
-        <div>
-          <dt>Ortalama gün ışığı</dt>
-          <dd>{metric(data.averageDaylightSeconds, "s", 0)}</dd>
-        </div>
-      </dl>
+      {view.availableDays > 0 &&
+        (view.isComplete ||
+          Object.values(view.metricCoverage).some((m) => m.validDays === view.expectedDays)) && (
+          <>
+            <div className="carbon-kpi-grid">
+              <article className="carbon-comparison-value">
+                <span>Ortalama sıcaklık</span>
+                <strong>{metric(view.averageTemperature, "°C")}</strong>
+              </article>
+              <article className="carbon-comparison-value">
+                <span>Isıtma derece-gün (HDD)</span>
+                <strong>{metric(view.totalHdd, "°C·gün")}</strong>
+              </article>
+              <article className="carbon-comparison-value">
+                <span>Toplam yağış</span>
+                <strong>{metric(view.totalPrecipitationMm, "mm")}</strong>
+              </article>
+              <article className="carbon-comparison-value">
+                <span>Toplam kar</span>
+                <strong>{metric(view.totalSnowfallCm, "cm")}</strong>
+              </article>
+            </div>
+            <dl className="carbon-metrics">
+              <div>
+                <dt>En düşük / en yüksek sıcaklık</dt>
+                <dd>
+                  {metric(view.minimumTemperature, "°C")} / {metric(view.maximumTemperature, "°C")}
+                </dd>
+              </div>
+              <div>
+                <dt>Toplam yağmur</dt>
+                <dd>{metric(view.totalRainfallMm, "mm")}</dd>
+              </div>
+              <div>
+                <dt>Karlı / donlu gün</dt>
+                <dd>
+                  {metric(view.snowfallDays, "gün", 0)} / {metric(view.frostDays, "gün", 0)}
+                </dd>
+              </div>
+              <div>
+                <dt>Ortalama günlük en yüksek rüzgâr</dt>
+                <dd>{metric(view.averageDailyMaxWindKmh, "km/sa")}</dd>
+              </div>
+              <div>
+                <dt>Ortalama gün ışığı</dt>
+                <dd>{metric(view.averageDaylightSeconds, "s", 0)}</dd>
+              </div>
+            </dl>
+          </>
+        )}
       <details className="carbon-details">
         <summary>Veri kaynağı ve hesaplama yöntemi</summary>
         <p>
-          Kaynak: {data.source} · {data.sourceDataset} · Tarihsel veri
+          Kaynak: {data.source} · {view.sourceDataset} · Geçmiş hava verileri
         </p>
         <p>
-          HDD yöntemi: {data.hddMethod}. Günlük ortalama sıcaklık 15 °C üstündeyse HDD sıfırdır;
-          aksi halde 18 °C eksi günlük ortalama sıcaklık kullanılır. Aylık HDD günlük değerlerin
+          Isıtma ihtiyacı hesabında günlük ortalama sıcaklık 15 °C üstündeyse HDD sıfırdır; aksi
+          halde 18 °C eksi günlük ortalama sıcaklık kullanılır. Aylık HDD günlük değerlerin
           toplamıdır.
         </p>
-        <p>Son hesaplama: {localTimestamp(data.calculatedAt)}</p>
+        <p>
+          {preview?.saved ? "Arşiv kopyasının alınma zamanı" : "Son hesaplama"} ·{" "}
+          {localTimestamp(view.calculatedAt)}
+        </p>
         <ul>
-          {Object.entries(data.metricCoverage).map(([key, value]) => (
+          {Object.entries(view.metricCoverage).map(([key, value]) => (
             <li key={key}>
               {coverageNames[key] ?? key}: {value.validDays}/{value.expectedDays} gün
             </li>
@@ -133,7 +166,7 @@ export function MonthlyWeatherPanel({ month }: { month: string }) {
 }
 
 export function ForecastPanel() {
-  const { result, retry } = useReportQuery(getForecast);
+  const { result, retry } = useForecastQuery(getForecast);
   const now = useClock();
   if (result.status === "loading")
     return (
@@ -171,9 +204,16 @@ export function ForecastPanel() {
           }
         </span>
       </div>
-      <p className="carbon-muted">{data.source} · Tahminler değişebilir.</p>
+      <p className="carbon-muted">
+        <a href="https://open-meteo.com/" rel="noreferrer" target="_blank">
+          {data.source}
+        </a>{" "}
+        · Tahminler değişebilir.
+      </p>
       {!fresh ? (
-        <p className="carbon-warning">Geçerli tahmin bulunamadı. Yeniden yüklemeyi deneyin.</p>
+        <p className="carbon-warning">
+          Güncel tahmin alınamadı. Bir dakika içinde yeniden deneyeceğiz.
+        </p>
       ) : (
         <>
           {data.availability === "PARTIAL" && (
